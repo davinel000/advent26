@@ -19,6 +19,7 @@ header{border-bottom:1px solid var(--line);padding:0 0 19px}footer{margin-top:au
 .hint-box{margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 1px}.hint-box summary{cursor:pointer;list-style:none;padding:17px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}.hint-box summary::-webkit-details-marker{display:none}.hint-box summary::after{content:"+";font-size:24px;font-weight:400;color:var(--red)}.hint-box[open] summary::after{content:"−"}.hint-box .hint{font-size:16px;color:var(--secondary);margin-bottom:18px}.hint-box[hidden]{display:none}.media{max-width:100%;max-height:390px;display:block;margin:20px 0;border:1px solid var(--line)}
 a.action{color:var(--ink);display:inline-block;border-bottom:1px solid var(--ink);text-decoration:none;padding:9px 0;font-weight:bold}
 @media(prefers-reduced-motion:no-preference){.hero,.note{animation:show .5s ease both}@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+.album-action{margin:8px 0 12px}.soundcloud-player{display:block;width:100%;height:166px;border:0;margin:20px 0 8px}.soundcloud-link{font-size:12px;color:var(--secondary);text-decoration:underline}
 </style>
 </head>
 <body><main>
@@ -68,6 +69,14 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     picture.onload=()=>old.replaceWith(picture);
     picture.src="./"+item.heroImage;
   }
+  if(item.visual==="golden-hour"){
+    const frame=document.createElement("iframe");
+    frame.src="./golden-hour.html";
+    frame.title="Golden Hour — живое закатное небо";
+    frame.className="art";
+    frame.style.border="0";
+    document.getElementById("art").replaceWith(frame);
+  }
   if(item.visual==="hydra"){
     const frame=document.createElement("iframe");
     frame.src="./hydra-demo.html?preset="+encodeURIComponent(["sea","city","sound"].includes(item.preset)?item.preset:"sea")+"&text="+encodeURIComponent(String(item.hydraText||item.title||"").slice(0,120));
@@ -79,6 +88,30 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     frame.style.border="0";
     frame.style.borderRadius="10px";
     document.getElementById("art").replaceWith(frame);
+  }
+  const extras=document.getElementById("media");
+  if(item.albumUrl){
+    try{
+      const album=new URL(item.albumUrl);
+      if(album.protocol==="https:"&&album.hostname==="photos.app.goo.gl"){
+        const a=document.createElement("a");
+        a.className="action album-action";a.href=album.href;a.target="_blank";a.rel="noopener noreferrer";
+        a.textContent=item.albumLabel||"Открыть фотоальбом";extras.appendChild(a);
+      }
+    }catch(_){}
+  }
+  if(item.soundcloudUrl){
+    try{
+      const track=new URL(item.soundcloudUrl);
+      if(track.protocol==="https:"&&track.hostname==="soundcloud.com"){
+        const player=document.createElement("iframe");
+        player.className="soundcloud-player";player.title="SoundCloud — музыкальная открытка";player.loading="lazy";
+        player.allow="autoplay";
+        player.src="https://w.soundcloud.com/player/?url="+encodeURIComponent(track.href)+"&color=%23c16d42&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+        extras.appendChild(player);
+        const a=document.createElement("a");a.href=track.href;a.target="_blank";a.rel="noopener noreferrer";a.className="soundcloud-link";a.textContent="Открыть в SoundCloud";extras.appendChild(a);
+      }
+    }catch(_){}
   }
   const link=typeof item.mediaUrl==="string"?item.mediaUrl.trim():"";
   if(!/^https:\/\//i.test(link))return;
