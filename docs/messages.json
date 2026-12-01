@@ -197,17 +197,19 @@
     "heroAlt": "Тёплый геометрический узор с кругами и сине-белыми полосами"
   },
   "03": {
-    "ready": false,
+    "ready": true,
     "kind": "digital",
-    "label": "Морская генеративная открытка",
-    "title": "Скоро здесь будет сюрприз.",
-    "body": "[Черновик: добавить текст для этого дня, затем изменить ready на true.]",
+    "label": "Golden Hour · 2018",
+    "title": "Golden Hour",
+    "body": "Есть время, когда от цветов неба немного захватывает дыхание.\n\nОни похожи на золотую осень, на огонь, на лисью шерсть. И немножко на блины.\n\nGoogle Фото собрал для меня эти закаты из 2018 года. Большинство этих видов мы когда-то наблюдали вместе.\n\nИ даже когда мы встречаем золотой час порознь, мы всё равно смотрим на одно и то же небо.",
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
     "actionLabel": "Открыть",
-    "visual": "hydra",
-    "preset": "sea"
+    "visual": "golden-hour",
+    "albumUrl": "https://photos.app.goo.gl/CFW86rDwSgPbiJbN8",
+    "albumLabel": "Golden Hour — наши фотографии, 2018",
+    "soundcloudUrl": "https://soundcloud.com/chudessa/khugo-ugo-lyubov-eto-moe-bolshoe-solntse"
   },
   "04": {
     "ready": false,
