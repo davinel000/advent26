@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
+<title>В предвкушении моря</title>
+<defs>
+ <pattern id="rings" width="260" height="260" patternUnits="userSpaceOnUse"><rect width="260" height="260" fill="#dfc3a2"/><g fill="none" stroke="#ad805e" stroke-width="1.5" opacity=".8"><circle cx="130" cy="130" r="118"/><circle cx="130" cy="130" r="96"/><circle cx="130" cy="130" r="74"/><circle cx="130" cy="130" r="52"/><circle cx="130" cy="130" r="30"/></g><circle cx="130" cy="130" r="4" fill="#ad805e"/></pattern>
+ <pattern id="stripes" width="84" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)"><rect width="84" height="84" fill="#f3ede0"/><rect width="42" height="84" fill="#32658b"/></pattern>
+ <clipPath id="cut"><circle cx="235" cy="238" r="167"/><circle cx="767" cy="544" r="210"/><circle cx="508" cy="400" r="87"/></clipPath>
+</defs>
+<rect width="1000" height="800" fill="url(#rings)"/>
+<g fill="none" stroke="#9e704f" stroke-width="2" opacity=".65"><circle cx="235" cy="238" r="194"/><circle cx="235" cy="238" r="215"/><circle cx="767" cy="544" r="239"/><circle cx="767" cy="544" r="262"/><circle cx="508" cy="400" r="107"/></g>
+<rect width="1000" height="800" fill="url(#stripes)" clip-path="url(#cut)"/>
+<g fill="none" stroke="#f8ebd3" stroke-width="2.2"><circle cx="235" cy="238" r="167"/><circle cx="767" cy="544" r="210"/><circle cx="508" cy="400" r="87"/></g>
+<g fill="none" stroke="#6e533e" opacity=".42"><circle cx="235" cy="238" r="155"/><circle cx="235" cy="238" r="144"/><circle cx="767" cy="544" r="198"/><circle cx="767" cy="544" r="186"/></g>
+<circle cx="235" cy="238" r="5" fill="#b68e68"/><circle cx="767" cy="544" r="5" fill="#b68e68"/>
+</svg>

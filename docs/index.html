@@ -16,7 +16,7 @@ header{border-bottom:1px solid var(--line);padding:0 0 19px}footer{margin-top:au
 .art{display:block;width:100%;aspect-ratio: 5 / 4;box-shadow:0 12px 35px rgba(24,32,30,.06);border:1px solid #d9d3c9;object-fit:cover;background:#d9ded4}
 .note{padding:30px 0 25px}.note h1{font-family:Georgia,serif;font-size:clamp(30px,7.8vw,50px);font-weight:400;line-height:1.1;margin:0 0 16px;letter-spacing:-.025em}
 .note p{font-size:17px;line-height:1.6;white-space:pre-line;max-width:590px;margin:0 0 14px}
-.note .hint{font-size:14px;color:var(--secondary)}.media{max-width:100%;max-height:390px;display:block;margin:20px 0;border:1px solid var(--line)}
+.hint-box{margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 0 1px}.hint-box summary{cursor:pointer;list-style:none;padding:17px 0;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}.hint-box summary::-webkit-details-marker{display:none}.hint-box summary::after{content:"+";font-size:24px;font-weight:400;color:var(--red)}.hint-box[open] summary::after{content:"−"}.hint-box .hint{font-size:16px;color:var(--secondary);margin-bottom:18px}.hint-box[hidden]{display:none}.media{max-width:100%;max-height:390px;display:block;margin:20px 0;border:1px solid var(--line)}
 a.action{color:var(--ink);display:inline-block;border-bottom:1px solid var(--ink);text-decoration:none;padding:9px 0;font-weight:bold}
 @media(prefers-reduced-motion:no-preference){.hero,.note{animation:show .5s ease both}@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 </style>
@@ -35,7 +35,7 @@ a.action{color:var(--ink);display:inline-block;border-bottom:1px solid var(--ink
   <text id="dayText" x="26" y="300" fill="#28342e" font-family="Georgia,serif" font-size="220">—</text>
   <text x="36" y="367" fill="#314038" font-family="Arial,sans-serif" font-size="18" letter-spacing="6">НАШ ДЕКАБРЬ</text>
  </svg></section>
-<section class="note" aria-live="polite"><h1 id="title">День за днём.</h1><p id="body">Тут появится маленькая история.</p><p class="hint" id="hint"></p><div id="media"></div></section>
+<section class="note" aria-live="polite"><h1 id="title">День за днём.</h1><p id="body">Тут появится маленькая история.</p><details class="hint-box" id="hintBox" hidden><summary>Подсказка</summary><p class="hint" id="hint"></p></details><div id="media"></div></section>
 <footer><span>С любовью</span><span id="footer">2026</span></footer>
 </main>
 <script>
@@ -60,6 +60,14 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
   title.textContent=item.title||"Для тебя.";
   body.textContent=item.body||"";
   document.getElementById("hint").textContent=item.hint||"";
+  document.getElementById("hintBox").hidden=!item.hint;
+  if(item.heroImage && /^assets\/[a-zA-Z0-9._-]+\.(webp|png|jpe?g|svg)$/i.test(item.heroImage)){
+    const old=document.getElementById("art");
+    const picture=document.createElement("img");
+    picture.id="art";picture.className="art";picture.alt=item.heroAlt||"Иллюстрация дня";
+    picture.onload=()=>old.replaceWith(picture);
+    picture.src="./"+item.heroImage;
+  }
   if(item.visual==="hydra"){
     const frame=document.createElement("iframe");
     frame.src="./hydra-demo.html?preset="+encodeURIComponent(["sea","city","sound"].includes(item.preset)?item.preset:"sea")+"&text="+encodeURIComponent(String(item.hydraText||item.title||"").slice(0,120));
