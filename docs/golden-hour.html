@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Golden Hour — живое небо</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1220;color:#f8eadd;font-family:Arial,sans-serif}
+#scene{position:relative;width:100%;height:100%;background:linear-gradient(to top,#080b14 0%,#111827 23%,#e96827 25%,#ffb070 34%,#ba7773 51%,#637b8d 78%,#2f4056 100%)}
+canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s ease}#scene.live canvas{opacity:1}
+#toolbar{position:absolute;bottom:12px;right:12px;display:flex;gap:6px;align-items:center}
+button{color:#fff3e7;background:#141a29b3;border:1px solid #fff4;border-radius:20px;font:12px Arial,sans-serif;padding:9px 13px;cursor:pointer;min-height:36px}
+#status{position:absolute;left:12px;bottom:20px;max-width:65%;font-size:11px;opacity:.8}
+</style></head><body>
+<div id="scene"><canvas id="sky" width="640" height="512" aria-label="Медленно меняющееся небо в цветах заката"></canvas><span id="status" role="status"></span><div id="toolbar"><button id="restart">Другое небо ↻</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/hydra-synth@1.4.0/dist/hydra-synth.js"></script>
+<script src="./golden-hour.js"></script>
+<script>
+(function(){
+const scene=document.getElementById("scene"),canvas=document.getElementById("sky"),status=document.getElementById("status"),button=document.getElementById("restart");
+let hydra=null;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function fallback(){scene.classList.remove("live");status.textContent="";button.textContent="Попробовать снова";}
+function draw(seed){
+  try{
+    if(!window.Hydra) throw new Error("Hydra unavailable");
+    if(!hydra){
+      hydra=new Hydra({canvas,width:640,height:512,detectAudio:false,makeGlobal:true,precision:"mediump",autoLoop:true});
+      installGoldenHour();
+      hydra.synth.fps=24;
+    }
+    const source=window.goldenSky||hydra.synth.goldenSky;
+    if(typeof source!=="function")throw new Error("Source unavailable");
+    source(seed,reduced?0:0.035,0.09,0.24).out(hydra.synth.o0);
+    scene.classList.add("live");status.textContent="";button.textContent="Другое небо ↻";
+  }catch(e){console.warn(e);fallback();}
+}
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback();});
+button.addEventListener("click",()=>draw(Math.random()*80));
+draw(2.8);
+})();
+</script></body></html>
