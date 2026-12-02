@@ -201,15 +201,16 @@
     "kind": "digital",
     "label": "Golden Hour · 2018",
     "title": "Golden Hour",
-    "body": "Есть время, когда от цветов неба немного захватывает дыхание.\n\nОни похожи на золотую осень, на огонь, на лисью шерсть. И немножко на блины.\n\nGoogle Фото собрал для меня эти закаты из 2018 года. Большинство этих видов мы когда-то наблюдали вместе.\n\nИ даже когда мы встречаем золотой час порознь, мы всё равно смотрим на одно и то же небо.",
+    "body": "Бывают моменты, когда от цвета захватывает дыхание.\n\nЧто это? Золотая осень, пожар, лисья шерсть? А может, это свет от румяного блина?\n\nБольшинство видов, которые ты увидишь тут, мы наблюдали вместе.\n\nИ даже когда мы встречаем golden hour в разных местах, мы всё равно смотрим на одно и то же небо.",
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
     "actionLabel": "Открыть",
     "visual": "golden-hour",
     "albumUrl": "https://photos.app.goo.gl/CFW86rDwSgPbiJbN8",
-    "albumLabel": "Golden Hour — наши фотографии, 2018",
-    "soundcloudUrl": "https://soundcloud.com/chudessa/khugo-ugo-lyubov-eto-moe-bolshoe-solntse"
+    "albumLabel": "Golden Hour · 2018",
+    "soundcloudUrl": "https://soundcloud.com/chudessa/khugo-ugo-lyubov-eto-moe-bolshoe-solntse",
+    "albumInlineLabel": "тут"
   },
   "04": {
     "ready": false,
