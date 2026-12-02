@@ -60,6 +60,20 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
   if(!item||item.ready!==true)return;
   title.textContent=item.title||"Для тебя.";
   body.textContent=item.body||"";
+  if(item.albumUrl && typeof item.albumInlineLabel==="string" && item.albumInlineLabel){
+    try{
+      const url=new URL(item.albumUrl);
+      const fullText=body.textContent;
+      const word=item.albumInlineLabel;
+      const pos=fullText.indexOf(word);
+      if(url.protocol==="https:"&&url.hostname==="photos.app.goo.gl"&&pos>=0){
+        const a=document.createElement("a");
+        a.href=url.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=word;
+        a.style.color="inherit";a.style.textDecoration="underline";
+        body.replaceChildren(document.createTextNode(fullText.slice(0,pos)),a,document.createTextNode(fullText.slice(pos+word.length)));
+      }
+    }catch(_){}
+  }
   document.getElementById("hint").textContent=item.hint||"";
   document.getElementById("hintBox").hidden=!item.hint;
   if(item.heroImage && /^assets\/[a-zA-Z0-9._-]+\.(webp|png|jpe?g|svg)$/i.test(item.heroImage)){
