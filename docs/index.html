@@ -20,6 +20,7 @@ header{border-bottom:1px solid var(--line);padding:0 0 19px}footer{margin-top:au
 a.action{color:var(--ink);display:inline-block;border-bottom:1px solid var(--ink);text-decoration:none;padding:9px 0;font-weight:bold}
 @media(prefers-reduced-motion:no-preference){.hero,.note{animation:show .5s ease both}@keyframes show{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 .album-action{margin:8px 0 12px}.soundcloud-player{display:block;width:100%;height:166px;border:0;margin:20px 0 8px}.soundcloud-link{font-size:12px;color:var(--secondary);text-decoration:underline}
+.riddle{margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}.riddle h2{margin:0 0 9px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--red)}.riddle p{margin:0;font-size:17px;line-height:1.55}.riddle[hidden]{display:none}
 </style>
 </head>
 <body><main>
@@ -36,7 +37,7 @@ a.action{color:var(--ink);display:inline-block;border-bottom:1px solid var(--ink
   <text id="dayText" x="26" y="300" fill="#28342e" font-family="Georgia,serif" font-size="220">—</text>
   <text x="36" y="367" fill="#314038" font-family="Arial,sans-serif" font-size="18" letter-spacing="6">НАШ ДЕКАБРЬ</text>
  </svg></section>
-<section class="note" aria-live="polite"><h1 id="title">День за днём.</h1><p id="body">Тут появится маленькая история.</p><details class="hint-box" id="hintBox" hidden><summary>Подсказка</summary><p class="hint" id="hint"></p></details><div id="media"></div></section>
+<section class="note" aria-live="polite"><h1 id="title">День за днём.</h1><p id="body">Тут появится маленькая история.</p><section class="riddle" id="riddleBox" hidden><h2>Загадка</h2><p id="riddle"></p></section><details class="hint-box" id="hintBox" hidden><summary>Подсказка</summary><p class="hint" id="hint"></p></details><div id="media"></div></section>
 <footer><span>С любовью</span><span id="footer">2026</span></footer>
 </main>
 <script>
@@ -74,6 +75,8 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
       }
     }catch(_){}
   }
+  document.getElementById("riddle").textContent=item.riddle||"";
+  document.getElementById("riddleBox").hidden=!item.riddle;
   document.getElementById("hint").textContent=item.hint||"";
   document.getElementById("hintBox").hidden=!item.hint;
   if(item.heroImage && /^assets\/[a-zA-Z0-9._-]+\.(webp|png|jpe?g|svg)$/i.test(item.heroImage)){
