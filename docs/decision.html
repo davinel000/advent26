@@ -30,6 +30,10 @@ footer{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
 #diagramScroll{max-height:340px;min-height:300px}#diagram{margin:0 auto}
 .intro{margin:0;color:#d0d7c3;font:16px/1.4 Georgia,serif}.transitioning #question,.transitioning #answers{opacity:0;transform:translateY(-5px)}#question,#answers{transition:opacity .28s ease,transform .28s ease}.transitioning #motif{opacity:.55}
 @media(prefers-reduced-motion:reduce){.transitioning #question,.transitioning #answers{transform:none}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 48% 42%,rgba(195,230,178,.18),rgba(195,230,178,.025) 85%);opacity:0;z-index:0}
+body.impact::before{animation:impact-envelope 1.15s ease-out both}
+@keyframes impact-envelope{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){body.impact::before{animation:none}}
 </style></head><body>
 <canvas id="bg" width="480" height="480" aria-hidden="true"></canvas>
 <main class="wrap"><header><span>06 / 12 / 2026</span></header><h1 class="page-title">Что мне сейчас делать?</h1><p class="intro">Давай попробуем разобраться.</p>
@@ -40,13 +44,21 @@ footer{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
 <script>
 const nodes={"eyes":{"q":"Слипаются глаза?","x":440,"y":64,"a":[["Да","wash"],["Нет","work"]]},"wash":{"q":"Умыться поможет?","x":145,"y":180,"a":[["Да","work"],["Нет","nap"]]},"nap":{"q":"Срочно спяпкать!","x":145,"y":300,"a":[],"color":"#c8b4db"},"work":{"q":"Есть какие-нибудь дела?","x":440,"y":180,"a":[["Да","outside"],["Нет","light"]]},"outside":{"q":"Их можно делать на улице?","x":660,"y":300,"a":[["Да","light"],["Нет","break"]]},"break":{"q":"Можно сделать длинный перерыв?","x":900,"y":420,"a":[["Да","light"],["Нет","short"]]},"light":{"q":"На улице светло?","x":390,"y":420,"a":[["Да","weather"],["Нет","errands"]]},"weather":{"q":"На улице нормальная погода?","x":390,"y":540,"a":[["Да","walk"],["Нет","errands"]]},"errands":{"q":"Нужно ли что-нибудь сделать на улице? Например, сходить в магазин?","x":145,"y":660,"a":[["Да","walk"],["Нет","cat"]]},"walk":{"q":"Гулять!","x":390,"y":780,"a":[],"color":"#d4d7a1"},"short":{"q":"А совсем короткий перерыв?","x":900,"y":540,"a":[["Да","cat"],["Нет","combine"]]},"combine":{"q":"Можно совместить выполнение дел с чирипканием?","x":900,"y":660,"a":[["Да","chir"],["Нет","chip"]]},"chir":{"q":"Чирипкать!","x":1010,"y":780,"a":[],"color":"#e5bda2"},"chip":{"q":"Чипкать!","x":790,"y":780,"a":[],"color":"#e5bda2"},"cat":{"q":"Кот находится в зоне чипкания?","x":590,"y":780,"a":[["Да","fed"],["Нет","find"]]},"find":{"q":"Срочно найти кота!","x":810,"y":900,"a":[["Кот найден","fed"]]},"fed":{"q":"Кот покормлен?","x":590,"y":1020,"a":[["Да","pet"],["Нет","feed"]]},"feed":{"q":"Покормить кота!","x":810,"y":1140,"a":[["Готово","fed"]]},"pet":{"q":"Чипкать кота!","x":590,"y":1260,"a":[],"color":"#e5bda2"}};
 const edges={"eyes:wash":[[440,105],[145,105],[145,142]],"eyes:work":[[440,103],[440,142]],"wash:work":[[235,180],[350,180]],"wash:nap":[[145,218],[145,262]],"work:outside":[[530,180],[660,180],[660,262]],"work:light":[[440,218],[440,246],[390,246],[390,382]],"outside:light":[[570,300],[520,300],[520,354],[390,354],[390,382]],"outside:break":[[750,300],[900,300],[900,382]],"break:light":[[810,420],[765,420],[765,365],[495,365],[495,420],[480,420]],"break:short":[[900,458],[900,502]],"light:weather":[[390,458],[390,502]],"light:errands":[[300,420],[145,420],[145,613]],"weather:walk":[[390,578],[390,742]],"weather:errands":[[300,540],[230,540],[230,596],[145,596],[145,613]],"errands:walk":[[145,707],[145,780],[300,780]],"errands:cat":[[235,660],[590,660],[590,742]],"short:cat":[[810,540],[590,540],[590,742]],"short:combine":[[900,578],[900,622]],"combine:chir":[[990,660],[1010,660],[1010,742]],"combine:chip":[[900,698],[790,698],[790,742]],"cat:fed":[[590,818],[590,982]],"cat:find":[[680,780],[700,780],[700,900],[720,900]],"find:fed":[[810,938],[810,960],[590,960],[590,982]],"fed:pet":[[590,1058],[590,1222]],"fed:feed":[[680,1020],[810,1020],[810,1102]],"feed:fed":[[720,1140],[700,1140],[700,1040],[680,1040]]};
-let path=["eyes"],steps=[],zoom=880,mode="play",mapOpened=false,pending=false,completed=false,transitionToken=0,pulse=0;
+let path=[],steps=[],zoom=880,mode="play",mapOpened=false,pending=false,completed=false,transitionToken=0,pulse=0;
 const $=id=>document.getElementById(id);
 const ns="http://www.w3.org/2000/svg";
 function elem(tag,attrs={},text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e;}
 function lines(s,max=22){const a=[];let line="";for(const word of s.split(" ")){if(line&&(line+" "+word).length>max){a.push(line);line=word}else line+=(line?" ":"")+word;}if(line)a.push(line);return a;}
 function motif(){const el=$("motif");el.replaceChildren();let n=path.length;for(let i=0;i<17;i++){let x=10+i*18.7,y=7+(i*29%42);el.append(elem("path",{d:"M160 82 Q"+(160+Math.sin(i*1.7+n)*73)+" 48 "+x+" "+y,stroke:i%3===0?"#d9c19a":"#99b6a4","stroke-width":i%3===0?1.5:.7,fill:"none",opacity:.45+(i%3)*.17}));el.append(elem("circle",{cx:x,cy:y,r:1+(i%3)*.6,fill:"#d5d9bb"}));}}
 function render(){
+ if(!path.length){
+   $("question").textContent="";$("question").hidden=true;$("route").textContent="";
+   $("closing").hidden=true;$("tabs").hidden=true;$("back").hidden=true;
+   $("answers").replaceChildren();
+   const b=document.createElement("button");b.textContent="Начать";b.onclick=()=>advance(null,"eyes");$("answers").append(b);
+   motif();shiftBg();return;
+ }
+ $("question").hidden=false;$("back").hidden=false;
  const id=path[path.length-1],n=nodes[id];
  $("question").textContent=n.q;$("question").style.color=n.color||"";
  $("route").textContent=n.a.length?"ШАГ "+String(path.length).padStart(2,"0"):"";
@@ -59,11 +71,12 @@ function render(){
 function advance(id,next){
  if(pending)return;
  pending=true;const ticket=++transitionToken; pulse=1;
+ document.body.classList.remove("impact");void document.body.offsetWidth;document.body.classList.add("impact");
  for(const b of $("answers").querySelectorAll("button"))b.disabled=true;
  $("back").disabled=true;$("play").classList.add("transitioning");
- setTimeout(()=>{if(ticket!==transitionToken)return;steps.push(id+":"+next);path.push(next);pending=false;render();$("play").classList.remove("transitioning");},1000);
+ setTimeout(()=>{if(ticket!==transitionToken)return;if(id!==null)steps.push(id+":"+next);path.push(next);pending=false;render();$("play").classList.remove("transitioning");},1000);
 }
-function reset(){transitionToken++;pending=false;completed=false;mapOpened=false;path=["eyes"];steps=[];$("play").classList.remove("transitioning");select("play");render();}
+function reset(){transitionToken++;pending=false;completed=false;mapOpened=false;path=[];steps=[];$("play").classList.remove("transitioning");select("play");render();}
 function drawMap(){
  const svg=$("diagram");svg.replaceChildren();
  const defs=elem("defs");for(const [id,color] of [["arrow","#9fb4a6"],["gold","#f1cd8a"]]){const marker=elem("marker",{id,viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:6,markerHeight:6,orient:"auto-start-reverse"});marker.append(elem("path",{d:"M0 0L10 5L0 10Z",fill:color}));defs.append(marker)}svg.append(defs);
@@ -87,7 +100,7 @@ function size(n){zoom=Math.max(180,Math.min(1800,n));$("diagram").style.width=zo
 function fitMap(){const el=$("diagramScroll");size(Math.min(el.clientWidth-2, (el.clientHeight-2)*1120/1315));el.scrollTop=0;el.scrollLeft=0;}
 $("playTab").onclick=()=>select("play");$("mapTab").onclick=()=>select("map");$("back").onclick=()=>{if(!pending&&path.length>1){path.pop();steps.pop();render()}};$("fit").onclick=fitMap;$("read").onclick=()=>size(880);$("minus").onclick=()=>size(zoom/1.25);$("plus").onclick=()=>size(zoom*1.25);
 let hydra=null,synth=null,phase=0,targetPhase=0;
-function shiftBg(){targetPhase=path.length*.17+Object.keys(nodes).indexOf(path[path.length-1])*.11;}
+function shiftBg(){targetPhase=path.length*.17+Math.max(0,Object.keys(nodes).indexOf(path[path.length-1]))*.11;}
 render();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/hydra-synth/dist/hydra-synth.js"></script>
