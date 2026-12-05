@@ -33,7 +33,7 @@ footer{display:flex;justify-content:space-between;gap:8px;margin-top:auto}
 </style></head><body>
 <canvas id="bg" width="480" height="480" aria-hidden="true"></canvas>
 <main class="wrap"><header><span>06 / 12 / 2026</span></header><h1 class="page-title">Что мне сейчас делать?</h1><p class="intro">Давай попробуем разобраться.</p>
-<nav class="tabs" id="tabs" aria-label="Режим" hidden><button id="playTab" aria-pressed="true">Пройти</button><button id="mapTab" aria-pressed="false">Вся схема</button></nav>
+<nav class="tabs" id="tabs" aria-label="Режим" hidden><button id="playTab" aria-pressed="true" hidden>Вернуться к результату</button><button id="mapTab" aria-pressed="false">Вся схема</button></nav>
 <section id="play"><svg id="motif" viewBox="0 0 320 82" aria-hidden="true"></svg><div id="route"></div><h2 id="question" aria-live="polite"></h2><p id="closing" hidden>Иногда нам так сложно принять решение. Как хорошо, что иногда нам в этом могут помочь простые и забавные алгоритмы.</p><div id="answers"></div></section>
 <section id="map" hidden><div class="tools"><button id="fit">Целиком</button><button id="read">Читать</button><button id="minus" aria-label="Уменьшить">−</button><button id="plus" aria-label="Увеличить">+</button></div><p class="help">Золотая линия — твой путь. Схему можно прокручивать.</p><div id="diagramScroll"><svg id="diagram" viewBox="0 0 1120 1315" role="img" aria-label="Полная схема вариантов"></svg></div></section>
 <footer><button id="back">← Назад</button></footer></main>
@@ -52,7 +52,7 @@ function render(){
  $("route").textContent=n.a.length?"ШАГ "+String(path.length).padStart(2,"0"):"";
  $("answers").replaceChildren();
  for(const [label,next] of n.a){const b=document.createElement("button");b.textContent=label;b.onclick=()=>advance(id,next);$("answers").append(b);}
- if(!n.a.length)completed=true; $("tabs").hidden=!completed; $("closing").hidden=!!n.a.length;
+ if(!n.a.length)completed=true; $("tabs").hidden=!completed; $("playTab").hidden=mode==="play"; $("closing").hidden=!!n.a.length;
  if(!n.a.length){const b=document.createElement("button");b.className="retry";b.textContent="Ещё раз";b.onclick=reset;$("answers").append(b);}
  $("back").disabled=path.length<2;motif();if(mode==="map")drawMap();shiftBg();
 }
@@ -82,7 +82,7 @@ function drawMap(){
   svg.append(g);
  }
 }
-function select(next){mode=next;$("play").hidden=next!=="play";$("map").hidden=next!=="map";$("playTab").setAttribute("aria-pressed",String(next==="play"));$("mapTab").setAttribute("aria-pressed",String(next==="map"));if(next==="map"){drawMap();if(!mapOpened){fitMap();mapOpened=true;}}}
+function select(next){mode=next;$("playTab").hidden=next==="play";$("play").hidden=next!=="play";$("map").hidden=next!=="map";$("playTab").setAttribute("aria-pressed",String(next==="play"));$("mapTab").setAttribute("aria-pressed",String(next==="map"));if(next==="map"){drawMap();if(!mapOpened){fitMap();mapOpened=true;}}}
 function size(n){zoom=Math.max(180,Math.min(1800,n));$("diagram").style.width=zoom+"px";} 
 function fitMap(){const el=$("diagramScroll");size(Math.min(el.clientWidth-2, (el.clientHeight-2)*1120/1315));el.scrollTop=0;el.scrollLeft=0;}
 $("playTab").onclick=()=>select("play");$("mapTab").onclick=()=>select("map");$("back").onclick=()=>{if(!pending&&path.length>1){path.pop();steps.pop();render()}};$("fit").onclick=fitMap;$("read").onclick=()=>size(880);$("minus").onclick=()=>size(zoom/1.25);$("plus").onclick=()=>size(zoom*1.25);
