@@ -23,6 +23,7 @@ a.action{color:var(--ink);display:inline-block;border-bottom:1px solid var(--ink
 .riddle{margin:28px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}.riddle h2{margin:0 0 9px;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;color:var(--red)}.riddle p{margin:0;font-size:17px;line-height:1.55}.riddle[hidden]{display:none}
 .decision-card{display:block;width:100%;height:650px;border:0;background:#172d2b}.note[hidden]{display:none}
 @media(min-width:550px){.decision-card{height:680px}}
+.quiz{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.quiz button{font:600 15px/1.45 Arial,sans-serif;cursor:pointer;min-height:45px;padding:12px 14px;border:1px solid #aeb3a4;border-radius:4px;color:var(--ink);background:#e5e6da;width:100%;text-align:left}.quiz button.quiz-start{background:#40594d;color:#fff;text-align:center}.quiz button:disabled{opacity:.55;cursor:default}.quiz button.correct{background:#40594d;color:#fff;opacity:1}.quiz h2{font:400 27px/1.15 Georgia,serif;margin:0 0 16px}.quiz-answers{display:flex;flex-direction:column;gap:8px}.quiz .quiz-feedback{color:var(--red);margin-top:15px;font-size:15px}.quiz [hidden]{display:none!important}
 </style>
 </head>
 <body><main>
@@ -97,6 +98,9 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     picture.onload=()=>old.replaceWith(picture);
     picture.src="./"+item.heroImage;
   }
+  if(item.visual==="rain"){
+    const frame=document.createElement("iframe");frame.src="./rain.html";frame.title="Дождь и блёстки";frame.className="art";frame.style.border="0";document.getElementById("art").replaceWith(frame);
+  }
   if(item.visual==="golden-hour"){
     const frame=document.createElement("iframe");
     frame.src="./golden-hour.html";
@@ -118,6 +122,23 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     document.getElementById("art").replaceWith(frame);
   }
   const extras=document.getElementById("media");
+  if(item.quiz && Array.isArray(item.quiz.options)){
+    const q=item.quiz, section=document.createElement("section");section.className="quiz";
+    const start=document.createElement("button");start.className="quiz-start";start.textContent="Фотография найдена";section.append(start);
+    const panel=document.createElement("div");panel.hidden=true;section.append(panel);
+    const question=document.createElement("h2");question.textContent=q.question;panel.append(question);
+    const answers=document.createElement("div");answers.className="quiz-answers";panel.append(answers);
+    const feedback=document.createElement("p");feedback.className="quiz-feedback";feedback.setAttribute("aria-live","polite");panel.append(feedback);
+    const result=document.createElement("div");result.hidden=true;panel.append(result);
+    const explanation=document.createElement("p");explanation.textContent=q.explanation;result.append(explanation);
+    if(q.url){try{const u=new URL(q.url);if(u.protocol==="https:"&&u.hostname==="www.snyogdyni.pl"){const link=document.createElement("a");link.className="action";link.href=u.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent=q.linkLabel||"Подробнее";result.append(link);}}catch(_){}}
+    q.options.forEach((label,i)=>{const b=document.createElement("button");b.textContent=label;b.onclick=()=>{
+      if(i===q.correct){feedback.textContent="Да, это современное искусство!";result.hidden=false;for(const opt of answers.querySelectorAll("button"))opt.disabled=true;b.classList.add("correct");}
+      else{feedback.textContent="Звучит правдоподобно. Но попробуй ещё раз.";b.disabled=true;}
+    };answers.append(b);});
+    start.onclick=()=>{start.hidden=true;panel.hidden=false;question.scrollIntoView({block:"nearest",behavior:"smooth"});};
+    extras.append(section);
+  }
   if(item.albumUrl){
     try{
       const album=new URL(item.albumUrl);
