@@ -241,15 +241,16 @@
     "heroAlt": "Извилистая деревянная тропинка среди камышей"
   },
   "06": {
-    "ready": false,
+    "ready": true,
     "kind": "digital",
-    "label": "Аудиооткрытка",
-    "title": "Скоро здесь будет сюрприз.",
-    "body": "[Черновик: добавить текст для этого дня, затем изменить ready на true.]",
+    "label": "Дерево решений",
+    "title": "Что мне сейчас делать?",
+    "body": "",
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "decision"
   },
   "07": {
     "ready": false,
