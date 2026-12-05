@@ -1,0 +1,17 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Дождь и блёстки</title><style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 75% 15%,#4b536a,#182131 58%,#0b111c)}canvas{display:block;width:100%;height:100%}
+</style></head><body><canvas id="rain" aria-label="Дождь и серебряные блёстки в концертном свете"></canvas><script>
+const c=document.getElementById("rain"),g=c.getContext("2d");let w,h,last=0;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const drops=Array.from({length:155},()=>({x:Math.random(),y:Math.random(),v:rand(.13,.6),l:rand(.012,.065),a:rand(.1,.65)}));
+const stars=Array.from({length:65},()=>({x:Math.random(),y:Math.random(),s:rand(.5,2.4),p:rand(0,6.28),v:rand(.4,2.2)}));
+function resize(){const d=Math.min(devicePixelRatio||1,1.6);w=c.width=Math.max(1,Math.round(c.clientWidth*d));h=c.height=Math.max(1,Math.round(c.clientHeight*d));}
+resize();window.addEventListener("resize",resize);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function draw(t){const dt=last?Math.min(.04,(t-last)/1000):0;last=t;const time=t/1000;g.fillStyle="#101725";g.fillRect(0,0,w,h);
+for(const [x,y,r,col] of [[.76,.13,.8,"rgba(130,145,194,.24)"],[.22,.72,.72,"rgba(106,71,112,.25)"],[.62,.92,.6,"rgba(214,157,122,.14)"]]){const gr=g.createRadialGradient(w*x,h*y,0,w*x,h*y,w*r);gr.addColorStop(0,col);gr.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=gr;g.fillRect(0,0,w,h);}
+g.lineWidth=Math.max(.6,w/700);for(const d of drops){d.y+=dt*d.v;d.x-=dt*d.v*.23;if(d.y>1.1){d.y=-.09;d.x=Math.random()*1.25}if(d.x<-.1)d.x=1.1;g.strokeStyle="rgba(182,204,226,"+d.a+")";g.beginPath();g.moveTo(d.x*w,d.y*h);g.lineTo(d.x*w-d.l*w*.24,d.y*h+d.l*h);g.stroke();}
+for(const s of stars){const glow=Math.pow(Math.max(0,Math.sin(time*s.v+s.p)),4);const x=s.x*w,y=s.y*h,z=s.s*w/570;g.fillStyle="rgba(244,228,209,"+(.12+.88*glow)+")";g.beginPath();g.arc(x,y,z,0,Math.PI*2);g.fill();if(glow>.7){g.strokeStyle="rgba(236,232,231,"+glow*.7+")";g.beginPath();g.moveTo(x-z*3,y);g.lineTo(x+z*3,y);g.moveTo(x,y-z*3);g.lineTo(x,y+z*3);g.stroke();}}
+if(!reduced)requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+</script></body></html>
