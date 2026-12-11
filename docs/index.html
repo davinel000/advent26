@@ -84,6 +84,16 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
   document.getElementById("riddleBox").hidden=!item.riddle;
   document.getElementById("hint").textContent=item.hint||"";
   document.getElementById("hintBox").hidden=!item.hint;
+  if(item.visual==="gallery"){
+    document.getElementById("art").remove();
+    try{
+      const {mountGallery}=await import("./gallery.js?v=1");
+      mountGallery(document.getElementById("media"));
+    }catch(_){
+      const p=document.createElement("p");p.textContent="Альбом пока недоступен. Попробуй обновить страницу.";document.getElementById("media").append(p);
+    }
+    return;
+  }
   if(item.visual==="horse"){
     const riddleBox=document.getElementById("riddleBox"),hintBox=document.getElementById("hintBox");
     riddleBox.hidden=true;hintBox.hidden=true;
