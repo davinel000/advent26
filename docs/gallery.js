@@ -27,13 +27,13 @@ export function mountGallery(root){
  `;
  document.head.append(style);
  const section=document.createElement("section");section.className="memory-gallery";
- section.innerHTML='<div class="memory-lock"><p>Здесь собраны осколки воспоминаний. Чтобы открыть их, введи код.</p><form><input type="password" placeholder="Код альбома" aria-label="Код альбома" autocomplete="off" autocapitalize="off" spellcheck="false" required><button class="primary" type="submit">Открыть</button></form></div><p class="memory-status" role="status" aria-live="polite"></p><div class="memory-content" hidden><div class="memory-bar"><span>20 фрагментов</span><button type="button" class="shuffle">Перемешать</button></div><div class="memory-grid"></div></div>';
+ section.innerHTML='<div class="memory-content" hidden><div class="memory-bar"><span>20 фрагментов</span><button type="button" class="shuffle">Перемешать</button></div><div class="memory-grid"></div></div>';
  root.append(section);
- const lock=section.querySelector(".memory-lock"),form=section.querySelector("form"),input=form.querySelector("input"),submit=form.querySelector("button"),status=section.querySelector(".memory-status"),content=section.querySelector(".memory-content"),grid=section.querySelector(".memory-grid");
+ const content=section.querySelector(".memory-content"),grid=section.querySelector(".memory-grid");
  const dialog=document.createElement("dialog");dialog.className="memory-lightbox";
  dialog.innerHTML='<button type="button" class="close" aria-label="Закрыть">×</button><img alt="Воспоминание"><nav><button type="button" class="prev" aria-label="Предыдущая фотография">←</button><span class="count"></span><button type="button" class="next" aria-label="Следующая фотография">→</button></nav>';
  document.body.append(dialog);const full=dialog.querySelector("img"),count=dialog.querySelector(".count");
- let photos=[],order=[],pos=0,blobCache=null,focusTile=null,swipeStart=null;
+ let photos=[],order=[],pos=0,focusTile=null,swipeStart=null;
  function display(){full.src=order[pos].url;full.alt="Воспоминание "+(pos+1);count.textContent=(pos+1)+" / "+order.length}
  function step(n){if(!order.length)return;pos=(pos+n+order.length)%order.length;display()}
  function open(i,tile){pos=i;focusTile=tile;display();dialog.showModal()}
@@ -46,19 +46,6 @@ export function mountGallery(root){
  function shuffle(){order=[...photos];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  grid.replaceChildren();order.forEach((p,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Открыть фотографию "+(i+1));const im=document.createElement("img");im.src=p.url;im.width=p.w;im.height=p.h;im.alt="";im.loading=i<3?"eager":"lazy";im.decoding="async";b.append(im);b.onclick=()=>open(i,b);grid.append(b)});}
  section.querySelector(".shuffle").onclick=shuffle;
- async function unlock(raw){if(submit.disabled)return;const code=raw.toUpperCase().replace(/[^A-Z2-7]/g,"");if(code.length!==20){status.textContent="Проверь код альбома.";return}
- submit.disabled=true;status.textContent="Открываю воспоминания…";
- try{
- if(!globalThis.crypto?.subtle)throw new Error("crypto");
- if(!blobCache){const response=await fetch("./assets/12-gallery.bin",{cache:"no-store"});if(!response.ok)throw new Error("fetch");blobCache=new Uint8Array(await response.arrayBuffer());if(blobCache.length<45){blobCache=null;throw new Error("fetch")}}
- const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
- const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:blobCache.slice(0,16),iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
- let plain;try{plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:blobCache.slice(16,28)},key,blobCache.slice(28))}catch(e){throw new Error("password")}
- const decoded=JSON.parse(new TextDecoder().decode(plain));
- photos=decoded.map(p=>({w:p.w,h:p.h,url:URL.createObjectURL(new Blob([Uint8Array.from(atob(p.data),c=>c.charCodeAt(0))],{type:"image/webp"}))}));
- input.value="";lock.hidden=true;status.textContent="";content.hidden=false;shuffle();
- }catch(e){status.textContent=e.message==="password"?"Код не подошёл. Попробуй ещё раз.":e.message==="crypto"?"Для открытия нужен современный браузер с HTTPS.":"Альбом пока недоступен. Попробуй ещё раз."}
- finally{submit.disabled=false}}
- form.addEventListener("submit",e=>{e.preventDefault();unlock(input.value)});
- const hash=new URLSearchParams(location.hash.slice(1));if(hash.has("album")){const code=hash.get("album");history.replaceState(null,"",location.pathname+location.search);unlock(code)}
+ photos=[[864,919],[250,188],[689,919],[1200,900],[1200,900],[689,919],[1200,900],[188,250],[1200,900],[1200,902],[684,919],[1200,900],[1200,875],[1200,900],[689,919],[689,919],[689,919],[689,919],[1200,900],[1200,800]].map(([w,h],i)=>({w,h,url:"./assets/12-memory-"+String(i+1).padStart(2,"0")+".webp"}));
+ content.hidden=false;shuffle();
 }
