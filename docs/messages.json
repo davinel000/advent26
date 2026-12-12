@@ -39,15 +39,16 @@
     "visual": "gallery"
   },
   "13": {
-    "ready": false,
+    "ready": true,
     "kind": "digital",
-    "label": "",
-    "title": "Скоро здесь будет сюрприз.",
-    "body": "",
+    "label": "Для тебя",
+    "title": "Непростое задание",
+    "body": "Уложи все дела в расписание. Четыре золотые клеточки должны остаться свободными.",
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "schedule"
   },
   "14": {
     "ready": false,
