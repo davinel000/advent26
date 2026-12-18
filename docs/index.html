@@ -147,6 +147,12 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     frame.style.border="0";
     document.getElementById("art").replaceWith(frame);
   }
+  if(item.visual==="winter-card"){
+    const frame=document.createElement("iframe");
+    frame.id="art";frame.src="./winter-cards.html?day="+encodeURIComponent(day)+"&v=1";
+    frame.title=item.heroAlt||"Живая декабрьская открытка";frame.className="art";frame.style.border="0";frame.style.display="block";frame.style.aspectRatio="5/4";frame.style.background="#142d26";
+    document.getElementById("art").replaceWith(frame);
+  }
   if(item.visual==="hydra"){
     const frame=document.createElement("iframe");
     frame.src="./hydra-demo.html?preset="+encodeURIComponent(["sea","city","sound"].includes(item.preset)?item.preset:"sea")+"&text="+encodeURIComponent(String(item.hydraText||item.title||"").slice(0,120));
