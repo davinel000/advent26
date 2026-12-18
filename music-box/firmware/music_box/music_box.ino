@@ -24,6 +24,12 @@
 #ifndef WIFI_PASSWORD_ALT
 #define WIFI_PASSWORD_ALT ""
 #endif
+#ifndef WIFI_SSID_FALLBACK
+#define WIFI_SSID_FALLBACK ""
+#endif
+#ifndef WIFI_PASSWORD_FALLBACK
+#define WIFI_PASSWORD_FALLBACK ""
+#endif
 
 using music_box::DueAction;
 using music_box::Schedule;
@@ -33,6 +39,7 @@ namespace {
 
 constexpr unsigned long kSerialBaud = 115200;
 constexpr unsigned long kWifiRetryMs = 30000;
+constexpr unsigned long kClockSyncTimeoutMs = 60000;
 constexpr char kBerlinTimezone[] = "CET-1CEST,M3.5.0/2,M10.5.0/3";
 constexpr char kScheduleKey[] = "schedule-v2";
 constexpr char kOldScheduleKey[] = "schedule-v1";
@@ -46,11 +53,23 @@ struct OneShot {
 };
 static_assert(sizeof(OneShot) == 24);
 
+struct WifiProfile {
+  const char* ssid;
+  const char* password;
+};
+
+constexpr WifiProfile kWifiProfiles[] = {
+    {WIFI_SSID, WIFI_PASSWORD},
+    {WIFI_SSID_ALT, WIFI_PASSWORD_ALT},
+    {WIFI_SSID_FALLBACK, WIFI_PASSWORD_FALLBACK},
+};
+constexpr size_t kWifiProfileCount = sizeof(kWifiProfiles) / sizeof(kWifiProfiles[0]);
+
 std::atomic<bool> clockSynced{false};
 bool syncReported = false;
 bool sntpReady = false;
 bool readyChimed = false;
-bool usingAlternate = false;
+size_t wifiProfile = kWifiProfileCount - 1;
 wl_status_t lastWifiStatus = WL_NO_SHIELD;
 unsigned long lastWifiAttempt = 0;
 
@@ -74,11 +93,34 @@ void onTimeSync(struct timeval*) {
   clockSynced.store(true);
 }
 
+bool hasWifiProfile() {
+  for (const auto& profile : kWifiProfiles) {
+    if (profile.ssid[0]) {
+      return true;
+    }
+  }
+  return false;
+}
+
+void connectNextWifiProfile() {
+  do {
+    wifiProfile = (wifiProfile + 1) % kWifiProfileCount;
+  } while (!kWifiProfiles[wifiProfile].ssid[0]);
+
+  const auto& profile = kWifiProfiles[wifiProfile];
+  Serial.printf("Connecting to Wi-Fi profile %u.\n",
+                static_cast<unsigned>(wifiProfile + 1));
+  WiFi.disconnect();
+  WiFi.begin(profile.ssid, profile.password);
+  lastWifiStatus = WL_DISCONNECTED;
+  lastWifiAttempt = millis();
+}
+
 void startClock() {
   setenv("TZ", kBerlinTimezone, 1);
   tzset();
 
-  if (WIFI_SSID[0] == '\0' && WIFI_SSID_ALT[0] == '\0') {
+  if (!hasWifiProfile()) {
     Serial.println("Wi-Fi credentials missing. Set secrets.h for scheduled playback.");
     return;
   }
@@ -86,11 +128,6 @@ void startClock() {
   WiFi.persistent(false);
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(false);
-  usingAlternate = WIFI_SSID[0] == '\0';
-  WiFi.begin(usingAlternate ? WIFI_SSID_ALT : WIFI_SSID,
-             usingAlternate ? WIFI_PASSWORD_ALT : WIFI_PASSWORD);
-  lastWifiAttempt = millis();
-
   esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG("pool.ntp.org");
   config.start = false;
   config.wait_for_sync = false;
@@ -100,10 +137,11 @@ void startClock() {
   if (!sntpReady) {
     Serial.printf("NTP setup failed (%s).\n", esp_err_to_name(result));
   }
+  connectNextWifiProfile();
 }
 
 void printWifiStatus(wl_status_t status) {
-  if (WIFI_SSID[0] == '\0' && WIFI_SSID_ALT[0] == '\0') {
+  if (!hasWifiProfile()) {
     Serial.println("Wi-Fi not configured. Fill WIFI_SSID and WIFI_PASSWORD in secrets.h.");
     return;
   }
@@ -111,6 +149,7 @@ void printWifiStatus(wl_status_t status) {
   switch (status) {
     case WL_CONNECTED:
       Serial.println("Wi-Fi connected (IP address assigned).");
+      Serial.printf("Wi-Fi profile %u.\n", static_cast<unsigned>(wifiProfile + 1));
       break;
     case WL_NO_SSID_AVAIL:
       Serial.println("Wi-Fi network not found.");
@@ -140,7 +179,9 @@ void pollClock() {
     printWifiStatus(status);
   }
   const bool connected = status == WL_CONNECTED;
+  const unsigned long nowMs = millis();
   if (connected && lastWifiStatus != WL_CONNECTED) {
+    lastWifiAttempt = nowMs;
     const esp_err_t result = esp_netif_sntp_start();
     if (result != ESP_OK) {
       Serial.printf("NTP start failed (%s).\n", esp_err_to_name(result));
@@ -148,18 +189,15 @@ void pollClock() {
   }
   lastWifiStatus = status;
 
-  const unsigned long nowMs = millis();
-  if (connected) {
+  if (connected && clockSynced.load()) {
     lastWifiAttempt = nowMs;
-  } else if (nowMs - lastWifiAttempt >= kWifiRetryMs) {
-    lastWifiAttempt = nowMs;
-    if (WIFI_SSID_ALT[0] && WIFI_SSID[0]) {
-      usingAlternate = !usingAlternate;
-      WiFi.begin(usingAlternate ? WIFI_SSID_ALT : WIFI_SSID,
-                 usingAlternate ? WIFI_PASSWORD_ALT : WIFI_PASSWORD);
-    } else {
-      WiFi.reconnect();
+  } else if (connected) {
+    if (nowMs - lastWifiAttempt >= kClockSyncTimeoutMs) {
+      Serial.println("Clock sync timed out. Trying next Wi-Fi profile.");
+      connectNextWifiProfile();
     }
+  } else if (nowMs - lastWifiAttempt >= kWifiRetryMs) {
+    connectNextWifiProfile();
   }
 
   if (!syncReported && clockSynced.load()) {

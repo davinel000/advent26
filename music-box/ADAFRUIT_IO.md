@@ -116,9 +116,12 @@ runs preserve that header unless you pass a replacement. Edit
 The sketch includes that file and the PowerShell sender reads it directly.
 Preparing the sketch again preserves an existing credentials file.
 
-For a second 2.4 GHz network, fill in `WIFI_SSID_ALT` and
-`WIFI_PASSWORD_ALT` in that file and upload the sketch. The box alternates
-between the configured networks on reconnect attempts about 30 seconds apart.
+Enter up to three 2.4 GHz networks in priority order: `WIFI_SSID`,
+`WIFI_SSID_ALT`, and `WIFI_SSID_FALLBACK`, with their corresponding
+`WIFI_PASSWORD` fields. An empty SSID disables that profile. Upload the
+sketch after editing the file. The box tries each profile for up to 30 seconds
+to connect and 60 further seconds to synchronize the clock at startup.
+Serial Monitor reports the profile number, connection, and clock sync status.
 
 ### December 2026
 
