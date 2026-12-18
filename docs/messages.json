@@ -103,7 +103,9 @@
     "hint": "Это высоко, выше посуды!",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "winter-card",
+    "heroAlt": "Извилистая карта, отметки и любопытные кошачьи глаза"
   },
   "19": {
     "ready": true,
@@ -114,7 +116,9 @@
     "hint": "Иногда ответы приходят со временем.",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "winter-card",
+    "heroAlt": "Тесная ледяная мозаика и маленькое свободное место"
   },
   "20": {
     "ready": true,
@@ -125,7 +129,9 @@
     "hint": "Толстыми и очень знакомыми.",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "winter-card",
+    "heroAlt": "Градиентные монохромные полосы, пульсирующие в ритме 140 BPM"
   },
   "21": {
     "ready": false,
@@ -147,7 +153,9 @@
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "winter-card",
+    "heroAlt": "Тёплый узор глазурованных кафельных плиток"
   },
   "23": {
     "ready": true,
@@ -158,7 +166,9 @@
     "hint": "У него есть брат, а ещё три стеклянные сестры, а также штука с крутилками.",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "winter-card",
+    "heroAlt": "Медленно меняющиеся выпуклые металлические отражения"
   },
   "24": {
     "ready": true,
@@ -169,7 +179,9 @@
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "winter-card",
+    "heroAlt": "Красные сферы среди зелёных хвойных линий, золотых и белых форм"
   },
   "01": {
     "ready": true,
