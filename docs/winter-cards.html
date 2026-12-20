@@ -25,20 +25,25 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hydraMode=mode==="20"||mode==="24";
 let playing=!reduce&&mode!=="20",t=0,previous=performance.now(),hydra=null,activated=false,busy=false;
 const raveBpm=143,beatOffset=.229,flashGain=reduce?0:1;
-let track=null,trackPending=false,trackError=false,analysis=null,analysisRate=30;
+// Beat 280 is aligned to the 4-beat grid; seek 100 ms before the bass crest to retain its attack.
+const raveStart=beatOffset+280*60/raveBpm-.100;
+let track=null,trackPending=false,trackError=false,trackStarted=false,analysis=null,analysisRate=30;
 let level=0,bass=0,mid=0,high=0;
 if(mode==="20"){
  document.getElementById("track-credit").hidden=false;
  track=new Audio();
  track.preload="metadata";
- track.src="./assets/20-miles-away.mp3";
+ track.src="./assets/20-miles-away.mp3#t="+raveStart.toFixed(3);
  track.volume=.8;
+ const prime=()=>{if(!trackStarted){try{track.currentTime=raveStart}catch(e){}}};
+ track.addEventListener("loadedmetadata",prime);
+ prime();
  fetch("./assets/20-miles-away-analysis.json").then(r=>{if(!r.ok)throw Error("analysis unavailable");return r.json()}).then(d=>{
   if(d.format!=="u8_interleaved_base64"||d.bpm!==raveBpm||d.beatOffsetSeconds!==beatOffset)throw Error("invalid analysis");
   analysisRate=d.sampleRateHz;
   analysis=Uint8Array.from(atob(d.data),v=>v.charCodeAt(0));
  }).catch(()=>{analysis=null});
- track.addEventListener("playing",()=>{playing=true;trackPending=false;trackError=false;startHydra();showButton()});
+ track.addEventListener("playing",()=>{trackStarted=true;playing=true;trackPending=false;trackError=false;startHydra();showButton()});
  track.addEventListener("pause",()=>{playing=false;trackPending=false;showButton()});
  track.addEventListener("ended",()=>{playing=false;trackPending=false;showButton()});
  track.addEventListener("error",()=>{playing=false;trackPending=false;trackError=true;showButton()});
@@ -174,8 +179,9 @@ function tick(now){
 button.addEventListener("click",()=>{
  if(mode!=="20"){playing=!playing;if(playing&&hydraMode)startHydra();showButton();return}
  if(playing||trackPending){track.pause();playing=false;trackPending=false;showButton();return}
- if(track.ended){track.currentTime=0;t=0}
- if(trackError){trackError=false;track.load()}
+ if(track.ended){trackStarted=false;t=0}
+ if(trackError){trackError=false;trackStarted=false;track.load()}
+ if(!trackStarted){try{track.currentTime=raveStart}catch(e){}}
  trackPending=true;showButton();
  track.play().catch(e=>{trackPending=false;playing=false;if(e.name!=="AbortError")trackError=true;showButton()})
 });
