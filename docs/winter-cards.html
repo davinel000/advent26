@@ -9,8 +9,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #gpu{visibility:hidden}#scene.live #gpu{visibility:visible}
 button{position:absolute;right:10px;bottom:10px;border:1px solid #fff7;border-radius:20px;padding:9px 13px;background:#172522cd;color:#fff;cursor:pointer;font:12px Arial,sans-serif;min-height:36px;z-index:2;backdrop-filter:blur(8px)}
 button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#track-credit{position:absolute;left:10px;bottom:10px;max-width:48%;color:#fff;background:#141414c9;padding:5px 8px;border-radius:6px;line-height:1.25;font-size:10px;pointer-events:none;z-index:2} #track-credit[hidden]{display:none}
 </style></head><body>
-<div id="scene"><canvas id="art" width="640" height="512" role="img"></canvas><canvas id="gpu" width="640" height="512" aria-hidden="true"></canvas><button id="toggle" type="button"></button></div>
+<div id="scene"><canvas id="art" width="640" height="512" role="img"></canvas><canvas id="gpu" width="640" height="512" aria-hidden="true"></canvas><div id="track-credit" hidden>Hadone · Miles Away<br>143 BPM</div><button id="toggle" type="button"></button></div>
 <script>
 (function(){
 "use strict";
@@ -18,11 +19,43 @@ const scene=document.getElementById("scene"),canvas=document.getElementById("art
 const ctx=canvas.getContext("2d"),W=640,H=512,TAU=Math.PI*2;
 const requested=new URLSearchParams(location.search).get("day");
 const mode=["18","19","20","21","22","23","24"].includes(requested)?requested:"18";
-const descriptions={"18":"Извилистые линии неизведанной карты и кошачьи глаза","19":"Иней и тесно собранные полупрозрачные ледяные формы","20":"Чёрно-белые градиентные полосы, пульсирующие в ритме 140 BPM","21":"Красные ягоды, тёмный шоколад и отпечатки воспоминаний","22":"Мерцающая тёплая глазурованная геометрия","23":"Изогнутые металлические отражения","24":"Красные сферы, хвойные линии и золотые и белые формы"};
+const descriptions={"18":"Извилистые линии неизведанной карты и кошачьи глаза","19":"Иней и тесно собранные полупрозрачные ледяные формы","20":"Чёрно-белые градиентные полосы, пульсирующие в ритме 143 BPM в синхронизации с Hadone — Miles Away","21":"Красные ягоды, тёмный шоколад и отпечатки воспоминаний","22":"Мерцающая тёплая глазурованная геометрия","23":"Изогнутые металлические отражения","24":"Красные сферы, хвойные линии и золотые и белые формы"};
 canvas.setAttribute("aria-label",descriptions[mode]);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hydraMode=mode==="20"||mode==="24";
 let playing=!reduce&&mode!=="20",t=0,previous=performance.now(),hydra=null,activated=false,busy=false;
+const raveBpm=143,beatOffset=.229,flashGain=reduce?0:1;
+let track=null,trackPending=false,trackError=false,analysis=null,analysisRate=30;
+let level=0,bass=0,mid=0,high=0;
+if(mode==="20"){
+ document.getElementById("track-credit").hidden=false;
+ track=new Audio();
+ track.preload="metadata";
+ track.src="./assets/20-miles-away.mp3";
+ track.volume=.8;
+ fetch("./assets/20-miles-away-analysis.json").then(r=>{if(!r.ok)throw Error("analysis unavailable");return r.json()}).then(d=>{
+  if(d.format!=="u8_interleaved_base64"||d.bpm!==raveBpm||d.beatOffsetSeconds!==beatOffset)throw Error("invalid analysis");
+  analysisRate=d.sampleRateHz;
+  analysis=Uint8Array.from(atob(d.data),v=>v.charCodeAt(0));
+ }).catch(()=>{analysis=null});
+ track.addEventListener("playing",()=>{playing=true;trackPending=false;trackError=false;startHydra();showButton()});
+ track.addEventListener("pause",()=>{playing=false;trackPending=false;showButton()});
+ track.addEventListener("ended",()=>{playing=false;trackPending=false;showButton()});
+ track.addEventListener("error",()=>{playing=false;trackPending=false;trackError=true;showButton()});
+}
+function readEnvelope(sec){
+ if(!analysis){level=bass=mid=high=0;return;}
+ const frames=analysis.length/4, index=Math.max(0,Math.min(frames-1,sec*analysisRate)), a=Math.floor(index), b=Math.min(frames-1,a+1), mix=index-a;
+ const read=c=>(analysis[a*4+c]*(1-mix)+analysis[b*4+c]*mix)/255;
+ level=read(0);bass=read(1);mid=read(2);high=read(3);
+}
+function beatPulse(sec){
+ const steps=(sec-beatOffset)*raveBpm/60,beat=Math.floor(steps),ph=steps-beat;
+ if(steps<-.12)return 0;
+ const p1=Math.exp(-Math.pow(Math.min(ph,1-ph)/.09,2));
+ const p2=((beat%4+4)%4===3&&steps>=0)?Math.exp(-Math.pow((ph-.30)/.075,2)):0;
+ return Math.min(1,p1+p2);
+}
 const hash=n=>{let v=Math.sin(n*127.1+47.17)*43758.5453;return v-Math.floor(v)};
 function fill(color){ctx.fillStyle=color;ctx.fillRect(0,0,W,H)}
 function line(x1,y1,x2,y2,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
@@ -78,9 +111,10 @@ function chromeArt(t){
  }
 }
 function raveArt(t){
- fill("#111");const sharp=.17+.78*(.5+.5*Math.sin(t*.32));for(let x=0;x<W;x++){let v=Math.sin(TAU*(x/W*7+t*.53)),g=Math.max(0,Math.min(1,(v+sharp)/(2*sharp)));g=g*g*(3-2*g);let n=Math.round(16+210*g);ctx.fillStyle="rgb("+n+","+n+","+n+")";ctx.fillRect(x,0,1,H)}
- const steps=t*140/60,phase=steps-Math.floor(steps),beat=Math.floor(steps);const pulse=Math.min(1,Math.exp(-Math.pow((phase-.1)/.07,2))+(beat%4===3?Math.exp(-Math.pow((phase-.4)/.07,2)):0));
- ctx.save();ctx.globalCompositeOperation="difference";ctx.fillStyle="rgba(255,255,255,"+(.36*pulse)+")";ctx.fillRect(0,(.5+.30*Math.sin(t*.25))*H-H*.055,W,H*.11);ctx.restore();
+ fill("#111");const sharp=Math.max(.08,.14+.72*(.5+.5*Math.sin(t*.32))-.14*high),freq=7+1.4*Math.sin(t*.21)+1.2*mid;
+ for(let x=0;x<W;x++){let v=Math.sin(TAU*(x/W*freq+t*.53)),g=Math.max(0,Math.min(1,(v+sharp)/(2*sharp)));g=g*g*(3-2*g);let n=Math.round(16+(175+35*level)*g);ctx.fillStyle="rgb("+n+","+n+","+n+")";ctx.fillRect(x,0,1,H)}
+ const pulse=beatPulse(t)*(.38+.62*bass)*flashGain;
+ ctx.save();ctx.globalCompositeOperation="difference";ctx.fillStyle="rgba(255,255,255,"+(.30*pulse)+")";const h=H*(.07+.04*level);ctx.fillRect(0,(.5+.30*Math.sin(t*.25))*H-h*.5,W,h);ctx.restore();
 }
 function christmasArt(t){
  fill(gradient(0,0,W,H,[[0,"#102d23"],[.5,"#254a35"],[1,"#081e18"]]));
@@ -98,8 +132,13 @@ function christmasArt(t){
 }
 function berryArt(t){fill(gradient(0,0,W,H,[[0,"#e7d4be"],[1,"#7f5148"]]));for(let i=0;i<18;i++){const x=50+hash(i)*540,y=45+hash(i+77)*420,r=14+hash(i+2)*20;ellipse(x,y,r,r,"#502d28");ellipse(x-r*.15,y-r*.15,r*.63,r*.63,i%2?"#a24348":"#762b39");ellipse(x-r*.33,y-r*.38,3,3,"#eab3a4")}}
 const draws={"18":mapArt,"19":iceArt,"20":raveArt,"21":berryArt,"22":ceramicArt,"23":chromeArt,"24":christmasArt};
-const raveGLSL="\nvec2 uv=_st;\nfloat t=clock;\nfloat ph=fract(t*140.0/60.0);\nfloat beat=floor(t*140.0/60.0);\nfloat doubleBeat=step(2.5,mod(beat,4.0));\nfloat p1=exp(-pow((ph-0.10)/0.07,2.0));\nfloat p2=doubleBeat*exp(-pow((ph-0.40)/0.07,2.0));\nfloat pulse=clamp(p1+p2,0.0,1.0);\nfloat a=0.16*sin(t*0.19);\nvec2 p=uv-0.5;\nfloat axis=p.x*cos(a)+p.y*sin(a);\nfloat sharp=0.08+0.83*(0.5+0.5*sin(t*0.32));\nfloat s=sin(6.283185*(axis*(7.0+1.4*sin(t*0.21))+t*0.53));\nfloat stripe=smoothstep(-sharp,sharp,s);\nfloat vign=1.0-0.18*length(p);\nfloat grey=mix(0.055,0.91,stripe)*vign;\nfloat band=1.0-smoothstep(0.055,0.115,abs(p.y-0.30*sin(t*0.25)));\ngrey=mix(grey,1.0-grey,pulse*band*0.36);\nfloat hair=1.0-smoothstep(0.001,0.004,abs(p.y-0.3*sin(t*.25)));\ngrey=mix(grey,0.73,hair*0.45);\nreturn vec4(vec3(grey),1.0);\n",christmasGLSL="\nvec2 uv=_st;\nfloat t=clock;\nvec3 c=mix(vec3(0.023,0.075,0.052),vec3(0.065,0.17,0.105),1.0-length(uv-vec2(.55,.54)));\nfor(int j=0;j<7;j++){\n float k=float(j);\n float angle=0.75+k*0.91;\n vec2 center=vec2(0.5)+0.4*vec2(cos(angle),sin(angle));\n vec2 p=uv-center+0.02*vec2(sin(t*.26+k),cos(t*.21+k));\n vec2 dir=vec2(cos(angle+2.7),sin(angle+2.7));\n vec2 n=vec2(-dir.y,dir.x);\n float x=dot(p,dir),y=dot(p,n);\n float branch=(1.0-smoothstep(.002,.005,abs(y)))*smoothstep(0.,.04,x)*(1.0-smoothstep(.27,.34,x));\n float needleX=fract(x*42.0+abs(y)*36.0)-.5;\n float needles=(1.0-smoothstep(.08,.2,abs(needleX)))*smoothstep(.0,.06,x)*(1.0-smoothstep(.26,.34,x))*(1.0-smoothstep(.02,.085,abs(y)));\n c=mix(c,vec3(.23,.41,.19),clamp(branch*.72+needles*.55,0.,1.));\n}\nfor(int j=0;j<18;j++){\n float k=float(j);\n vec2 p=fract(vec2(sin(k*127.1+2.2)*4375.1,sin(k*311.7+7.7)*862.2));\n p+=vec2(.024*sin(t*.13+k),.028*cos(t*.18+k*1.6));\n vec2 q=uv-p;\n float r=0.005+0.013*fract(sin(k*51.7+1.)*1672.1);\n if(j<5){\n r=.037+0.045*fract(sin(k*17.9+2.)*237.15);\n float d=length(q);\n float z=sqrt(max(0.,1.-pow(d/r,2.)));\n vec3 norm=normalize(vec3(q/r,z+0.0001));\n float l=max(0.,dot(norm,normalize(vec3(-.6,.8,1.))));\n float spec=pow(max(0.,dot(norm,normalize(vec3(-.45,.65,1.)))),27.);\n vec3 red=vec3(.37,.023,.032)+vec3(.57,.075,.035)*l+vec3(.85,.64,.34)*spec*.75;\n c=mix(c,red,1.-smoothstep(r-.002,r+.001,d));\n }else{\n float a=.4*k+t*.19;\n vec2 z=mat2(cos(a),-sin(a),sin(a),cos(a))*q;\n float diamond=abs(z.x)+abs(z.y);\n float d=mod(k,3.)<1.?length(q):diamond;\n float v=1.-smoothstep(r*.65,r,d);\n vec3 gold=mix(vec3(.82,.53,.19),vec3(.97,.94,.85),step(.5,fract(k*.39)));\n c=mix(c,gold,v*.80);\n }\n}\nreturn vec4(clamp(c,0.,1.),1.);\n";
-function showButton(){button.textContent=playing?"Пауза":mode==="20"?"Запустить ритм · 140 BPM":"Оживить открытку";button.setAttribute("aria-pressed",String(playing))}
+const raveGLSL="\nvec2 uv=_st;\nfloat t=clock;\nfloat steps=(t-0.229)*143.0/60.0;\nfloat ph=fract(steps);\nfloat beat=floor(steps);\nfloat doubleBeat=step(2.5,mod(beat,4.0))*step(0.0,steps);\nfloat p1=exp(-pow(min(ph,1.0-ph)/0.09,2.0));\nfloat p2=doubleBeat*exp(-pow((ph-0.30)/0.075,2.0));\nfloat pulse=clamp(p1+p2,0.0,1.0)*step(-0.12,steps)*(.38+.62*bass)*flashGain;\nfloat a=0.16*sin(t*0.19);\nvec2 p=uv-0.5;\nfloat axis=p.x*cos(a)+p.y*sin(a);\nfloat sharp=max(.08,.14+.72*(.5+.5*sin(t*.32))-.14*high);\nfloat s=sin(6.283185*(axis*(7.0+1.4*sin(t*0.21)+1.2*mid)+t*0.53));\nfloat stripe=smoothstep(-sharp,sharp,s);\nfloat vign=1.0-0.18*length(p);\nfloat grey=mix(0.055,.79+.12*level,stripe)*vign;\nfloat bandWidth=.035+.02*level;\nfloat band=1.0-smoothstep(bandWidth,bandWidth+.04,abs(p.y-0.30*sin(t*0.25)));\ngrey=mix(grey,1.0-grey,pulse*band*0.30);\nfloat hair=1.0-smoothstep(0.001,0.004,abs(p.y-0.3*sin(t*.25)));\ngrey=mix(grey,0.73,hair*0.45);\nreturn vec4(vec3(grey),1.0);\n",christmasGLSL="\nvec2 uv=_st;\nfloat t=clock;\nvec3 c=mix(vec3(0.023,0.075,0.052),vec3(0.065,0.17,0.105),1.0-length(uv-vec2(.55,.54)));\nfor(int j=0;j<7;j++){\n float k=float(j);\n float angle=0.75+k*0.91;\n vec2 center=vec2(0.5)+0.4*vec2(cos(angle),sin(angle));\n vec2 p=uv-center+0.02*vec2(sin(t*.26+k),cos(t*.21+k));\n vec2 dir=vec2(cos(angle+2.7),sin(angle+2.7));\n vec2 n=vec2(-dir.y,dir.x);\n float x=dot(p,dir),y=dot(p,n);\n float branch=(1.0-smoothstep(.002,.005,abs(y)))*smoothstep(0.,.04,x)*(1.0-smoothstep(.27,.34,x));\n float needleX=fract(x*42.0+abs(y)*36.0)-.5;\n float needles=(1.0-smoothstep(.08,.2,abs(needleX)))*smoothstep(.0,.06,x)*(1.0-smoothstep(.26,.34,x))*(1.0-smoothstep(.02,.085,abs(y)));\n c=mix(c,vec3(.23,.41,.19),clamp(branch*.72+needles*.55,0.,1.));\n}\nfor(int j=0;j<18;j++){\n float k=float(j);\n vec2 p=fract(vec2(sin(k*127.1+2.2)*4375.1,sin(k*311.7+7.7)*862.2));\n p+=vec2(.024*sin(t*.13+k),.028*cos(t*.18+k*1.6));\n vec2 q=uv-p;\n float r=0.005+0.013*fract(sin(k*51.7+1.)*1672.1);\n if(j<5){\n r=.037+0.045*fract(sin(k*17.9+2.)*237.15);\n float d=length(q);\n float z=sqrt(max(0.,1.-pow(d/r,2.)));\n vec3 norm=normalize(vec3(q/r,z+0.0001));\n float l=max(0.,dot(norm,normalize(vec3(-.6,.8,1.))));\n float spec=pow(max(0.,dot(norm,normalize(vec3(-.45,.65,1.)))),27.);\n vec3 red=vec3(.37,.023,.032)+vec3(.57,.075,.035)*l+vec3(.85,.64,.34)*spec*.75;\n c=mix(c,red,1.-smoothstep(r-.002,r+.001,d));\n }else{\n float a=.4*k+t*.19;\n vec2 z=mat2(cos(a),-sin(a),sin(a),cos(a))*q;\n float diamond=abs(z.x)+abs(z.y);\n float d=mod(k,3.)<1.?length(q):diamond;\n float v=1.-smoothstep(r*.65,r,d);\n vec3 gold=mix(vec3(.82,.53,.19),vec3(.97,.94,.85),step(.5,fract(k*.39)));\n c=mix(c,gold,v*.80);\n }\n}\nreturn vec4(clamp(c,0.,1.),1.);\n";
+function showButton(){
+ if(mode==="20"){
+  button.textContent=trackPending?"Загрузка…":playing?"Пауза":trackError?"Повторить загрузку":track.ended?"Повторить · 143 BPM":t>0?"Продолжить · 143 BPM":"Запустить · 143 BPM";
+ }else button.textContent=playing?"Пауза":"Оживить открытку";
+ button.setAttribute("aria-pressed",String(playing));
+}
 function fallback(){scene.classList.remove("live");activated=false}
 function startHydra(){
  if(!hydraMode||activated||busy)return;
@@ -109,13 +148,13 @@ function startHydra(){
  if(!window.Hydra)throw Error("Hydra unavailable");
  if(!hydra){
  hydra=new Hydra({canvas:gpu,width:640,height:512,detectAudio:false,makeGlobal:true,precision:"mediump",autoLoop:true});
- setFunction({name:"winterRhythm",type:"src",inputs:[{name:"clock",type:"float",default:0}],glsl:raveGLSL});
+ setFunction({name:"winterRhythm",type:"src",inputs:["clock","level","bass","mid","high","flashGain"].map(name=>({name,type:"float",default:0})),glsl:raveGLSL});
  setFunction({name:"winterOrnaments",type:"src",inputs:[{name:"clock",type:"float",default:0}],glsl:christmasGLSL});
  hydra.synth.fps=30;
  }
  const source=mode==="20"?(window.winterRhythm||hydra.synth.winterRhythm):(window.winterOrnaments||hydra.synth.winterOrnaments);
  if(typeof source!=="function")throw Error("Source missing");
- source(()=>t).out(hydra.synth.o0);
+ if(mode==="20")source(()=>t,()=>level,()=>bass,()=>mid,()=>high,()=>flashGain).out(hydra.synth.o0);else source(()=>t).out(hydra.synth.o0);
  activated=true;scene.classList.add("live");
  }catch(e){fallback()}
  finally{busy=false}
@@ -125,10 +164,21 @@ function startHydra(){
 }
 function tick(now){
  const dt=Math.min(.10,(now-previous)/1000);previous=now;
- if(playing){t+=dt;if(!activated)draws[mode](t)}
+ if(playing){
+  if(mode==="20"){t=track.currentTime;readEnvelope(t)}
+  else t+=dt;
+  if(!activated)draws[mode](t)
+ }
  requestAnimationFrame(tick)
 }
-button.addEventListener("click",()=>{playing=!playing;if(playing&&hydraMode)startHydra();showButton()});
+button.addEventListener("click",()=>{
+ if(mode!=="20"){playing=!playing;if(playing&&hydraMode)startHydra();showButton();return}
+ if(playing||trackPending){track.pause();playing=false;trackPending=false;showButton();return}
+ if(track.ended){track.currentTime=0;t=0}
+ if(trackError){trackError=false;track.load()}
+ trackPending=true;showButton();
+ track.play().catch(e=>{trackPending=false;playing=false;if(e.name!=="AbortError")trackError=true;showButton()})
+});
 gpu.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback()});
 draws[mode](0);showButton();if(playing&&hydraMode)startHydra();requestAnimationFrame(tick);
 })();
