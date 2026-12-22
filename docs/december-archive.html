@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f4f1e8">
+<title>Декабри · Advent 2026</title>
+<style>
+:root{--paper:#f4f1e8;--ink:#202826;--muted:#686f69;--line:#d2cec5;--green:#40594d;--red:#b04b38}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}body{font-family:"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}button:disabled{cursor:default}
+main{width:min(680px,100%);margin:auto;padding:clamp(15px,4.5vw,36px);min-height:100svh;display:flex;flex-direction:column}
+header,footer{display:flex;align-items:center;justify-content:space-between;font:600 10px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);gap:10px}header{padding-bottom:14px;border-bottom:1px solid var(--line)}footer{margin-top:auto;padding-top:30px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-size:clamp(36px,9vw,54px);line-height:1.04;margin:19px 0 7px}h2{font-size:29px;line-height:1.1;margin:0 0 10px}p{line-height:1.5;margin:0}.intro{font-size:15px;margin-bottom:16px;max-width:500px}.demo{font-size:11px;color:var(--red);text-transform:uppercase;letter-spacing:.1em;margin:8px 0 0}.progress{display:flex;justify-content:space-between;align-items:center;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.03em;color:var(--muted);margin:0 0 7px}
+.preview{position:relative;background:#d9ded4;aspect-ratio:16/10;width:100%;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}.preview img,.preview video{height:100%;width:100%;object-fit:contain;display:block;background:#222b26}.preview video{position:absolute;inset:0}.preview .frame-tag{position:absolute;bottom:8px;left:8px;z-index:2;background:rgba(244,241,232,.94);padding:5px 8px;font:600 11px/1.3 ui-monospace,monospace;letter-spacing:.03em;pointer-events:none}.placeholder{height:100%;width:100%;display:grid;place-items:center;text-align:center;color:#fff;text-shadow:0 1px 5px #0006;isolation:isolate;position:relative;overflow:hidden}.placeholder:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(130deg,#ffffff18 0 1px,transparent 1px 12px);z-index:-1}.placeholder strong{font:400 clamp(22px,6vw,46px)/1 Georgia,serif}.placeholder small{font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.1em;display:block;margin-top:8px}.placeholder.mini strong{font:600 10px/1.1 ui-monospace,monospace}.placeholder.mini small{display:none}
+.nav{display:grid;grid-template-columns:45px 1fr 45px;gap:8px;align-items:center;margin:8px 0}.nav button{height:36px;border:1px solid var(--line);background:transparent;border-radius:4px;font-size:21px}.nav button:disabled{opacity:.35}.nav p{font-size:12px;text-align:center;color:var(--muted)}
+.frames{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 6px;scroll-snap-type:x proximity}.frame{position:relative;flex:0 0 58px;height:53px;padding:0;border:1px solid var(--line);overflow:hidden;scroll-snap-align:nearest;background:#dadfd5;border-radius:3px}.frame img{width:100%;height:100%;object-fit:cover;display:block}.frame.active{outline:2px solid var(--red);outline-offset:1px}.frame .tag{position:absolute;bottom:0;left:0;right:0;font:600 9px/1.5 ui-monospace,monospace;background:#f4f1e8e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frame.locked{border-color:var(--green)}.frame.locked .tag{color:white;background:var(--green)}.frame.wrong .tag{color:white;background:var(--red)}
+.years-heading{margin:14px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.years-heading b{font-size:13px;font-weight:600}.years-heading span{color:var(--muted);font-size:11px}.years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.year{position:relative;min-width:0;height:59px;border:1px solid #b9bdb3;border-radius:4px;padding:4px;display:grid;grid-template-rows:17px 1fr;align-items:center;justify-items:center;gap:2px;background:#e6e7dc;font:600 12px/1 ui-monospace,monospace}.year .slot{width:100%;height:100%;min-height:0;overflow:hidden;border-radius:2px;background:#cfd3c8;color:var(--muted);display:grid;place-items:center;font:400 18px/1 Arial,sans-serif}.year .slot img{width:100%;height:100%;object-fit:cover;display:block}.year .slot .placeholder{min-height:21px}.year.current{outline:2px solid var(--red);outline-offset:1px}.year.locked{border-color:var(--green);background:var(--green);color:white}.year.wrong{border-color:var(--red);background:#eee0d5}.year.locked .slot{background:#dce1d7}.year[aria-disabled=true]{opacity:.64} 
+.actions{display:flex;gap:8px;margin-top:13px}.primary,.secondary{width:100%;border-radius:4px;min-height:45px;padding:10px 12px;font-weight:600;font-size:14px}.primary{color:white;background:var(--green);border:1px solid var(--green)}.primary:disabled{opacity:.45}.secondary{border:1px solid var(--line);background:transparent}.status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px}.status.error{color:var(--red)}.status.success{color:var(--green)}.finished{padding:21px 0 0;border-top:1px solid var(--line);margin-top:20px}.finished p{font-size:15px;margin-bottom:16px}.chronology{display:grid;gap:18px}.memory{border-top:1px solid var(--line);padding-top:12px}.memory-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.memory-head h3{margin:0;font:400 29px/1 Georgia,serif}.play{min-height:38px;border:1px solid var(--green);border-radius:4px;background:var(--green);color:white;padding:7px 12px;font-size:13px;font-weight:600}.memory .preview{max-height:420px;aspect-ratio:16/10}.memory .caption{color:var(--muted);font-size:13px;margin:9px 0 0}.unavailable{padding:24px;border:1px solid var(--line);margin:20px 0;color:var(--muted)}[hidden]{display:none!important}
+@media(min-width:520px){.frame{flex-basis:80px;height:66px}.year{height:76px}.preview{max-height:385px}.years{gap:7px}}
+@media(prefers-reduced-motion:no-preference){.frame,.year,.primary{transition:background .15s,outline-color .15s}}
+</style>
+</head>
+<body><main>
+<header><span>Advent / 2026</span><span>Маленький архив нас</span></header>
+<p id="demoLabel" class="demo" hidden>Технический макет · тестовые кадры</p>
+<h1>Декабри</h1>
+<p class="intro">Декабрь за декабрём. Вспомни, в каком году был сделан каждый кадр.</p>
+<div id="unavailable" class="unavailable" hidden>Здесь появятся наши декабрьские воспоминания.</div>
+<section id="game" hidden aria-label="Игра: угадай год">
+  <div class="progress"><span id="counter"></span><span id="attempts"></span></div>
+  <div id="preview" class="preview"></div>
+  <div class="nav"><button type="button" id="prev" aria-label="Предыдущий кадр">‹</button><p id="assignment"></p><button type="button" id="next" aria-label="Следующий кадр">›</button></div>
+  <div id="frames" class="frames" aria-label="Кадры"></div>
+  <div class="years-heading"><b>Выбери год</b><span>Каждый год только один раз</span></div>
+  <div id="years" class="years" aria-label="Годы"></div>
+  <div class="actions"><button type="button" class="primary" id="check">Проверить</button></div>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+</section>
+<section id="finished" class="finished" hidden>
+  <h2>Десять декабрей</h2><p id="finalText">Вот как они сложились в нашу историю.</p>
+  <div id="chronology" class="chronology"></div>
+  <button type="button" id="again" class="secondary" style="margin-top:20px">Сыграть ещё раз</button>
+</section>
+<footer><span>С любовью</span><span>23.12.2026</span></footer>
+</main>
+<script>
+"use strict";
+const YEARS=Array.from({length:10},(_,i)=>2017+i);
+const MAX_CHECKS=3;
+const $=id=>document.getElementById(id);
+const demoMode=new URLSearchParams(location.search).get("demo")==="1";
+const palette=[["#344e5b","#829a9e"],["#6d5945","#c6ae88"],["#3f5e54","#a7afa0"],["#6c5266","#bd92a9"],["#29334e","#6e90ba"],["#3a4550","#a98c65"],["#43564d","#83a3a0"],["#592e39","#c07769"],["#625445","#c7bc94"],["#354a5c","#aab8ca"]];
+let cards=[],placed=new Map(),locked=new Set(),wrong=new Set(),active=0,checks=MAX_CHECKS,done=false;
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function path(value){if(typeof value!=="string"||!value.trim())return "";const url=new URL(value,location.href);return url.protocol==="https:"&&url.origin===location.origin?url.href:""}
+function normalize(entries){const used=new Set();return entries.filter(e=>e&&YEARS.includes(Number(e.year))&&!used.has(Number(e.year))&&((e.demo===true&&demoMode)||path(e.image))&&(used.add(Number(e.year)),true)).map(e=>({...e,year:Number(e.year),image:path(e.image),video:path(e.video)}))}
+function element(tag,props={}){const el=document.createElement(tag);Object.assign(el,props);return el}
+function visual(card,mini=false){
+  if(card.demo){
+    const div=element("div",{className:"placeholder"+(mini?" mini":"")});
+    const p=palette[card.year-2017];div.style.background="radial-gradient(circle at 75% 25%, "+p[1]+", transparent 49%), linear-gradient(155deg,"+p[0]+","+p[1]+")";
+    const inside=element("div"),title=element("strong",{textContent:String(card.year)}),note=element("small",{textContent:"ТЕСТОВЫЙ КАДР"});inside.append(title,note);div.append(inside);return div;
+  }
+  const img=element("img",{src:card.image,alt:mini?"":card.alt||"Декабрьское воспоминание",loading:mini?"lazy":"eager",decoding:"async"});img.onerror=()=>{img.replaceWith(element("span",{textContent:"Кадр недоступен"}))};return img
+}
+function yearFor(i){for(const [year,index] of placed)if(index===i)return year;return null}
+function assign(year){
+  if(done)return;
+  if(locked.has(year)){active=placed.get(year);render();return}
+  if(locked.has(yearFor(active))){const occupant=placed.get(year);if(occupant!==undefined){active=occupant;render()}else{message("Выбери новый кадр в ленте.")}return}
+  const old=yearFor(active),occupant=placed.get(year);
+  if(old===year){placed.delete(year);wrong.delete(year);render();return}
+  if(old!==null){placed.delete(old);wrong.delete(old)}
+  if(occupant!==undefined && old!==null)placed.set(old,occupant);
+  placed.set(year,active);wrong.delete(year);
+  const next=cards.findIndex((_,i)=>yearFor(i)===null);
+  if(next>=0)active=next;
+  render();
+}
+function pauseAll(){document.querySelectorAll("video").forEach(v=>v.pause())}
+function video(card,container,autoplay=false){
+  pauseAll();
+  const v=element("video",{src:card.video,poster:card.image,controls:true,playsInline:true,preload:"metadata",muted:autoplay});
+  v.addEventListener("play",()=>document.querySelectorAll("video").forEach(other=>{if(other!==v)other.pause()}));
+  container.replaceChildren(v);
+  if(autoplay)v.play().catch(()=>{});
+  return v
+}
+function message(text,kind=""){$("status").textContent=text;$("status").className="status"+(kind?" "+kind:"")}
+function render(autoplay=false){
+  const card=cards[active],year=yearFor(active),solved=locked.has(year);
+  $("counter").textContent="Разгадано "+locked.size+" / "+cards.length;
+  $("attempts").textContent="Проверок: "+checks+" / "+MAX_CHECKS;
+  const preview=$("preview");preview.replaceChildren(visual(card));
+  if(solved&&card.video){
+    const play=element("button",{type:"button",className:"play",textContent:"▶ Смотреть видео"});play.style.position="absolute";play.style.right="8px";play.style.bottom="8px";play.onclick=()=>video(card,preview,false).play().catch(()=>{});preview.append(play);
+    if(autoplay)video(card,preview,true)
+  }
+  if(!(solved&&card.video&&autoplay)){const tag=element("span",{className:"frame-tag",textContent:solved?"✓ "+year:"Кадр "+(active+1)+" / "+cards.length});preview.append(tag)}
+  $("assignment").textContent=solved?"Год угадан!":year===null?"Назначь этому кадру год":year+" · можно изменить";
+  $("prev").disabled=active===0;$("next").disabled=active===cards.length-1;
+  const frames=$("frames");frames.replaceChildren();
+  cards.forEach((c,i)=>{
+    const y=yearFor(i),b=element("button",{type:"button",className:"frame"+(i===active?" active":"")+(locked.has(y)?" locked":"")+(wrong.has(y)?" wrong":"")});
+    b.setAttribute("aria-label","Кадр "+(i+1)+(y!==null?", выбран "+y:""));b.setAttribute("aria-pressed",String(i===active));b.append(visual(c,true),element("span",{className:"tag",textContent:y===null?String(i+1):locked.has(y)?"✓ "+y:String(y)}));b.onclick=()=>{active=i;render()};frames.append(b);
+  });
+  const selected=frames.children[active];if(selected){const left=selected.offsetLeft-frames.offsetLeft;if(left<frames.scrollLeft)frames.scrollLeft=left;else if(left+selected.offsetWidth>frames.scrollLeft+frames.clientWidth)frames.scrollLeft=left+selected.offsetWidth-frames.clientWidth}
+  const years=$("years");years.replaceChildren();
+  YEARS.forEach(y=>{
+    const i=placed.get(y),isLocked=locked.has(y),b=element("button",{type:"button",className:"year"+(year===y?" current":"")+(isLocked?" locked":"")+(wrong.has(y)?" wrong":"")});
+    b.setAttribute("aria-label",String(y)+(isLocked?", угадано":i!==undefined?", занят":""));b.setAttribute("aria-pressed",String(year===y));
+    const label=element("span",{textContent:String(y)+(isLocked?" ✓":"")}),slot=element("span",{className:"slot"});if(i===undefined)slot.textContent="·";else slot.append(visual(cards[i],true));
+    b.append(label,slot);b.onclick=()=>assign(y);years.append(b);
+  });
+  const check=$("check");check.textContent=checks===0?"Ещё 3 проверки":placed.size<cards.length?"Распредели все кадры":"Проверить ("+checks+")";check.disabled=checks>0&&placed.size<cards.length;
+}
+function check(){
+  if(done)return;
+  if(checks===0){for(const y of [...placed.keys()])if(!locked.has(y))placed.delete(y);wrong.clear();checks=MAX_CHECKS;active=cards.findIndex((_,i)=>yearFor(i)===null);message("Правильные годы остались на месте. Продолжай!");render();return}
+  if(placed.size!==cards.length)return;
+  checks--;wrong.clear();const newWins=[];
+  for(const [year,index] of placed){if(cards[index].year===year){if(!locked.has(year))newWins.push(index);locked.add(year)}else wrong.add(year)}
+  if(locked.size===cards.length){finish(newWins);return}
+  const newVideo=newWins.find(i=>cards[i].video);
+  active=newVideo!==undefined?newVideo:placed.get([...wrong][0]);
+  message("Угадано "+locked.size+" из "+cards.length+". "+(checks===0?"Можно взять ещё три проверки.":"Поправь оставшиеся годы."),locked.size?"success":"error");
+  render(newVideo!==undefined)
+}
+function finish(newWins){
+  done=true;pauseAll();$("game").hidden=true;$("finished").hidden=false;
+  $("finished").querySelector("h2").textContent=cards.length===10?"Десять декабрей":"Наши декабри";
+  $("finalText").textContent="Всё на своих местах. Теперь можно пересмотреть наши декабри по порядку.";
+  const list=$("chronology");list.replaceChildren();let autoplayFrame=null;
+  [...cards].sort((a,b)=>a.year-b.year).forEach(card=>{
+    const section=element("article",{className:"memory"}),head=element("div",{className:"memory-head"}),title=element("h3",{textContent:String(card.year)}),frame=element("div",{className:"preview"});
+    head.append(title);frame.append(visual(card));
+    if(card.video){const play=element("button",{className:"play",type:"button",textContent:"▶ Смотреть"});play.onclick=()=>video(card,frame,false).play().catch(()=>{});head.append(play);if(newWins.some(i=>cards[i]===card)&&autoplayFrame===null)autoplayFrame={card,frame}}
+    section.append(head,frame);if(card.caption)section.append(element("p",{className:"caption",textContent:card.caption}));list.append(section)
+  });
+  if(autoplayFrame)video(autoplayFrame.card,autoplayFrame.frame,true);
+  $("finished").scrollIntoView({block:"start",behavior:"smooth"})
+}
+function reset(){pauseAll();cards=shuffle(cards);placed.clear();locked.clear();wrong.clear();active=0;checks=MAX_CHECKS;done=false;$("game").hidden=false;$("finished").hidden=true;message("");render()}
+$("prev").onclick=()=>{if(active>0){active--;render()}};$("next").onclick=()=>{if(active<cards.length-1){active++;render()}};$("check").onclick=check;$("again").onclick=reset;
+async function init(){
+  try{
+    if(demoMode){$("demoLabel").hidden=false;cards=normalize(YEARS.map(year=>({year,demo:true})))}
+    else{const response=await fetch("./december-archive.json",{cache:"no-store"});if(!response.ok)throw Error("Archive unavailable");const config=await response.json();cards=normalize(Array.isArray(config.entries)?config.entries:[])}
+    if(cards.length<2)throw Error("No archive");reset()
+  }catch(e){$("unavailable").hidden=false}
+}
+init();
+</script>
+</body></html>
