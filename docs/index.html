@@ -166,6 +166,37 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     document.getElementById("art").replaceWith(frame);
   }
   const extras=document.getElementById("media");
+  if(day==="22" && item.discoveryQuiz){
+    const q=item.discoveryQuiz, section=document.createElement("section");section.className="quiz";
+    const start=document.createElement("button");start.type="button";start.className="quiz-start";start.textContent=q.start;start.setAttribute("aria-expanded","false");section.append(start);
+    const panel=document.createElement("div");panel.hidden=true;section.append(panel);
+    const question=document.createElement("h2");question.textContent=q.question;panel.append(question);
+    const answers=document.createElement("div");answers.className="quiz-answers";panel.append(answers);
+    const feedback=document.createElement("p");feedback.className="quiz-feedback";feedback.setAttribute("aria-live","polite");panel.append(feedback);
+    const result=document.createElement("div");result.hidden=true;panel.append(result);
+    function reveal(){
+      const heading=document.createElement("h2");heading.textContent=q.heading;result.append(heading);
+      const photo=document.createElement("img");photo.className="media";photo.alt=q.imageAlt;photo.width=375;photo.height=500;photo.style.width="min(100%, 375px)";photo.style.height="auto";photo.style.maxHeight="none";photo.referrerPolicy="no-referrer";photo.onerror=()=>{photo.hidden=true;};photo.src=q.image;result.append(photo);
+      const credit=document.createElement("p");credit.style.fontSize="12px";credit.style.color="var(--secondary)";
+      const source=document.createElement("a");source.href=q.imageSource;source.target="_blank";source.rel="noopener noreferrer";source.textContent=q.imageCredit;source.style.color="inherit";
+      const license=document.createElement("a");license.href=q.license;license.target="_blank";license.rel="noopener noreferrer";license.textContent="CC BY-SA 3.0";license.style.color="inherit";
+      credit.append(source,document.createTextNode(" · "),license);result.append(credit);
+      const explanation=document.createElement("p");explanation.textContent=q.explanation;result.append(explanation);
+      const link=document.createElement("a");link.className="action";link.href=q.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Легенда на сайте Аалена";result.append(link);
+      result.hidden=false;
+    }
+    q.options.forEach((label,i)=>{
+      const b=document.createElement("button");b.type="button";b.textContent=label;b.onclick=()=>{
+        if(i===q.correct){
+          feedback.textContent="Точно! Знакомься с этим героем.";
+          for(const opt of answers.querySelectorAll("button"))opt.disabled=true;b.classList.add("correct");reveal();
+          result.scrollIntoView({block:"start",behavior:"smooth"});
+        }else{feedback.textContent="Не совсем. Попробуй ещё раз!";b.disabled=true;}
+      };answers.append(b);
+    });
+    start.onclick=()=>{start.setAttribute("aria-expanded","true");start.hidden=true;panel.hidden=false;question.scrollIntoView({block:"nearest",behavior:"smooth"});};
+    extras.append(section);
+  }
   if(item.quiz && Array.isArray(item.quiz.options)){
     const q=item.quiz, section=document.createElement("section");section.className="quiz";
     const start=document.createElement("button");start.className="quiz-start";start.textContent="Фотография найдена";section.append(start);

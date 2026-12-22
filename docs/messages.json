@@ -165,7 +165,25 @@
     "mediaAlt": "",
     "actionLabel": "Открыть",
     "visual": "winter-card",
-    "heroAlt": "Медленно меняющиеся выпуклые металлические отражения"
+    "heroAlt": "Медленно меняющиеся выпуклые металлические отражения",
+    "discoveryQuiz": {
+      "start": "Нашла? Хочешь узнать историю?",
+      "question": "Что ты нашла?",
+      "options": [
+        "Сладость",
+        "Открытка",
+        "Статуэтка"
+      ],
+      "correct": 2,
+      "heading": "Ааленский шпион",
+      "explanation": "По легенде, когда император разгневался на Аален, горожане отправили человека разведать его лагерь. При встрече с императором тот совершенно открыто представился шпионом из Аалена. Императора так позабавила его честность, что он простил городу неповиновение.\n\nСейчас голова шпиона с трубкой — символ Аалена. Её подарил Нюрнберг после большого пожара 1634 года. С башни старой ратуши шпион до сих пор наблюдает за городом.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/44/Aalen%2C_Historisches_Rathaus%2C_Spion%2C_1.jpg",
+      "imageAlt": "Ааленский шпион с трубкой на башне старой ратуши",
+      "imageSource": "https://commons.wikimedia.org/wiki/File:Aalen,_Historisches_Rathaus,_Spion,_1.jpg",
+      "imageCredit": "Aisano / Wikimedia Commons",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://www.aalen.de/der-aalener-spion.867.25.htm"
+    }
   },
   "23": {
     "ready": false,
