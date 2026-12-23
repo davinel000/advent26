@@ -23,6 +23,8 @@ h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-si
 .gallery-open{margin:8px 0 0}.gallery-open button{width:100%;min-height:40px;border:1px solid var(--green);border-radius:4px;background:transparent;color:var(--green);font:600 14px/1.3 Arial,sans-serif}.memory-head{flex-wrap:wrap}.memory-head .play{flex-shrink:0}.memory .gallery-open{margin-top:9px}.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px,4vw,25px);border:0;background:#171d1a;color:#f4f1e8}.lightbox[open]{display:flex;flex-direction:column;justify-content:center;gap:12px}.lightbox-head,.lightbox-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.lightbox-head h2{margin:0;font:400 27px/1.1 Georgia,serif}.lightbox button{min-width:44px;min-height:44px;border:1px solid #838b81;color:inherit;background:transparent;border-radius:4px;font-size:17px}.lightbox .media-box{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.lightbox .media-box>img,.lightbox .media-box>video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;touch-action:pan-y}.lightbox-nav p{font-size:13px;text-align:center}.lightbox .film-note{font-size:12px;color:#c5cec3;text-align:center}.undated{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
 
 .final-hunt{margin:18px 0 25px;padding:17px 15px;border:1px solid var(--line);border-radius:4px;background:#e8e9de}.final-hunt h3{margin:0 0 12px;font:400 25px/1.1 Georgia,serif;color:var(--green)}.hunt-riddle{padding:10px 0}.hunt-riddle+.hunt-riddle{border-top:1px solid #cdd1c5}.hunt-riddle h4{font-weight:600;font-size:15px;margin:0 0 6px}.hunt-riddle p{font-size:15px;line-height:1.55;margin-bottom:8px}.hunt-riddle details{margin-top:5px}.hunt-riddle summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--green);list-style:none}.hunt-riddle summary::-webkit-details-marker{display:none}.hunt-riddle summary::after{content:"+";font-size:22px;font-weight:400}.hunt-riddle details[open] summary::after{content:"−"}.hunt-riddle details p{color:var(--muted);margin:0 0 6px}
+
+.inline-gallery-nav{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:8px;margin:9px 0 0}.inline-gallery-nav button{min-height:44px;background:transparent;border:1px solid var(--line);border-radius:4px;font-size:23px}.inline-gallery-nav button:disabled{opacity:.35}.inline-gallery-nav span{text-align:center;font:600 12px/1.5 ui-monospace,monospace;color:var(--muted)}.inline-frame{touch-action:pan-y}.inline-frame video{touch-action:manipulation}
 </style>
 </head>
 <body><main>
@@ -44,23 +46,17 @@ h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-si
 <section id="finished" class="finished" hidden>
   <h2>Наши декабри</h2><p id="finalText">Вот как они сложились в нашу историю.</p>
   <section class="final-hunt" id="finalHunt" hidden aria-labelledby="finalHuntTitle">
-    <h3 id="finalHuntTitle">Ещё две сладкие находки</h3>
+    <h3 id="finalHuntTitle">Ещё одна сладкая находка</h3>
     <article class="hunt-riddle">
-      <h4>Крошечный батон</h4>
-      <p>В этом доме появился маленький батон, которого не пекли. Он забрался повыше, туда, где обычно отдыхает мастерица, умеющая соединять кусочки ткани.</p>
-      <details><summary>Подсказка</summary><p>На тёплом месте. Ищи жёлтый пакет в кармане её защитного чехла.</p></details>
-    </article>
-    <article class="hunt-riddle">
-      <h4>Необычная ёлочная игрушка</h4>
-      <p>Одна из наших вечнозелёных обитательниц решила тоже нарядиться к Рождеству. На ней повисла маленькая игрушка, которая в другой жизни могла бы укрыть кого-нибудь от дождя.</p>
-      <details><summary>Подсказка</summary><p>Там, где цветная гирлянда касается зелёных листьев высоко над одеждой.</p></details>
+      <p>Кстати, кажется, у нас опять кончается хлеб — весь измазали филадельфией. Но если хорошенько поискать, то он может оказаться в неожиданном месте — у мастерицы, соединяющей кусочки ткани.</p>
+      <details><summary>Подсказка</summary><p>Она наверху, и у неё белый халат с нагрудными карманами. Возможно, в одном из них то, что ты ищешь.</p></details>
     </article>
   </section>
   <div id="chronology" class="chronology"></div>
   <button type="button" id="again" class="secondary" style="margin-top:20px">Сыграть ещё раз</button>
 </section>
 <footer><span>С любовью</span><span>23.12.2026</span></footer>
-</main><dialog id="lightbox" class="lightbox" aria-label="Галерея декабрей"><div class="lightbox-head"><h2 id="lightboxTitle"></h2><button id="lightboxClose" type="button" aria-label="Закрыть галерею">×</button></div><div id="lightboxMedia" class="media-box"></div><div class="lightbox-nav"><button id="lightboxPrev" type="button" aria-label="Предыдущий кадр">‹</button><p id="lightboxCount"></p><button id="lightboxNext" type="button" aria-label="Следующий кадр">›</button></div></dialog>
+</main>
 <script>
 "use strict";
 const YEARS=Array.from({length:10},(_,i)=>2017+i);
@@ -69,32 +65,30 @@ const $=id=>document.getElementById(id);
 const demoMode=new URLSearchParams(location.search).get("demo")==="1";
 const palette=[["#344e5b","#829a9e"],["#6d5945","#c6ae88"],["#3f5e54","#a7afa0"],["#6c5266","#bd92a9"],["#29334e","#6e90ba"],["#3a4550","#a98c65"],["#43564d","#83a3a0"],["#592e39","#c07769"],["#625445","#c7bc94"],["#354a5c","#aab8ca"]];
 let cards=[],undated=[],placed=new Map(),locked=new Set(),wrong=new Set(),active=0,checks=MAX_CHECKS,done=false;
-let galleryItems=[],galleryPos=0,galleryTouch=null;
 function normalizeMedia(items){return (Array.isArray(items)?items:[]).filter(x=>x&&path(x.image)).map(x=>({image:path(x.image),video:path(x.video),date:typeof x.date==="string"?x.date:""}))}
-function showGalleryFrame(){
-  const item=galleryItems[galleryPos];if(!item)return;
-  const container=$("lightboxMedia");pauseAll();container.replaceChildren();
-  if(item.video){const v=element("video",{src:item.video,poster:item.image,controls:true,playsInline:true,preload:"metadata"});container.append(v)}
-  else container.append(element("img",{src:item.image,alt:"Декабрьское воспоминание"}));
-  const formatted=item.date?item.date.split("-").reverse().join("."):"";
-  $("lightboxCount").textContent=(galleryPos+1)+" / "+galleryItems.length+(formatted?" · "+formatted:"");
-  $("lightboxPrev").disabled=galleryPos===0;$("lightboxNext").disabled=galleryPos===galleryItems.length-1
+function inlineGallery(items,title){
+  const outer=element("article",{className:"memory"});
+  const head=element("div",{className:"memory-head"});head.append(element("h3",{textContent:title}));outer.append(head);
+  const frame=element("div",{className:"preview inline-frame"});outer.append(frame);
+  const nav=element("div",{className:"inline-gallery-nav"}),prev=element("button",{type:"button",textContent:"‹"}),next=element("button",{type:"button",textContent:"›"}),counter=element("span");
+  prev.setAttribute("aria-label","Предыдущее воспоминание");next.setAttribute("aria-label","Следующее воспоминание");counter.setAttribute("aria-live","polite");nav.append(prev,counter,next);outer.append(nav);
+  let pos=0,touch=null;
+  function show(){
+    frame.querySelector("video")?.pause();frame.replaceChildren();
+    const item=items[pos];if(!item)return;
+    if(item.video){const player=element("video",{src:item.video,poster:item.image,controls:true,playsInline:true,preload:"none"});player.addEventListener("play",()=>document.querySelectorAll("video").forEach(v=>{if(v!==player)v.pause()}));frame.append(player)}
+    else if(item.demo)frame.append(visual(item));
+    else frame.append(element("img",{src:item.image,alt:"Декабрьское воспоминание",loading:"lazy",decoding:"async"}));
+    const date=item.date?item.date.split("-").reverse().join("."):"";
+    counter.textContent=(pos+1)+" / "+items.length+(date?" · "+date:"");
+    prev.disabled=pos===0;next.disabled=pos===items.length-1;
+  }
+  function step(n){if(pos+n>=0&&pos+n<items.length){pos+=n;show()}}
+  prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+  frame.addEventListener("touchstart",ev=>{touch=ev.target.tagName==="VIDEO"?null:ev.changedTouches[0].clientX},{passive:true});
+  frame.addEventListener("touchend",ev=>{if(touch===null)return;const dx=ev.changedTouches[0].clientX-touch;touch=null;if(Math.abs(dx)>50)step(dx<0?1:-1)},{passive:true});
+  show();return outer
 }
-function stepGallery(n){if(galleryPos+n>=0&&galleryPos+n<galleryItems.length){galleryPos+=n;showGalleryFrame()}}
-function openGallery(card,title){
-  if(!done)return;
-  galleryItems=card.gallery||[];if(!galleryItems.length)return;galleryPos=0;
-  $("lightboxTitle").textContent=title||("Декабрь "+card.year);
-  $("lightbox").showModal();showGalleryFrame()
-}
-function galleryButton(card,title){const b=element("button",{type:"button",textContent:"Открыть галерею · "+card.gallery.length});b.onclick=()=>openGallery(card,title);return b}
-$("lightboxClose").onclick=()=>$("lightbox").close();
-$("lightbox").addEventListener("close",()=>{pauseAll();$("lightboxMedia").replaceChildren()});
-$("lightboxPrev").onclick=()=>stepGallery(-1);$("lightboxNext").onclick=()=>stepGallery(1);
-$("lightbox").addEventListener("keydown",ev=>{if(ev.key==="ArrowLeft")stepGallery(-1);if(ev.key==="ArrowRight")stepGallery(1)});
-$("lightboxMedia").addEventListener("touchstart",ev=>{galleryTouch=ev.changedTouches[0].clientX},{passive:true});
-$("lightboxMedia").addEventListener("touchend",ev=>{if(galleryTouch===null)return;const dx=ev.changedTouches[0].clientX-galleryTouch;galleryTouch=null;if(Math.abs(dx)>55&&ev.target.tagName!=="VIDEO")stepGallery(dx<0?1:-1)},{passive:true});
-
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function path(value){if(typeof value!=="string"||!value.trim())return "";const url=new URL(value,location.href);return url.protocol==="https:"&&url.origin===location.origin?url.href:""}
 function normalize(entries){const used=new Set();return entries.filter(e=>e&&YEARS.includes(Number(e.year))&&!used.has(Number(e.year))&&((e.demo===true&&demoMode)||path(e.image))&&(used.add(Number(e.year)),true)).map(e=>({...e,year:Number(e.year),image:path(e.image),video:path(e.video),gallery:normalizeMedia(e.gallery)}))}
@@ -173,17 +167,11 @@ function check(){
 function finish(newWins){
   done=true;pauseAll();$("game").hidden=true;$("finished").hidden=false;
   $("finished").querySelector("h2").textContent=cards.length===10?"Десять декабрей":"Наши декабри";
-  $("finalText").textContent="Всё на своих местах. Теперь можно пересмотреть наши декабри по порядку.";
+  $("finalText").textContent="В декабрях мы так часто путешествуем, окружены гирляндами, тёплыми меховыми друзьями, ёлочными игрушками, улыбаемся и наслаждаемся.";
   $("finalHunt").hidden=demoMode;
-  const list=$("chronology");list.replaceChildren();let autoplayFrame=null;
-  [...cards].sort((a,b)=>a.year-b.year).forEach(card=>{
-    const section=element("article",{className:"memory"}),head=element("div",{className:"memory-head"}),title=element("h3",{textContent:String(card.year)}),frame=element("div",{className:"preview"});
-    head.append(title);frame.append(visual(card));
-    if(card.video){const play=element("button",{className:"play",type:"button",textContent:"▶ Смотреть"});play.onclick=()=>video(card,frame,false).play().catch(()=>{});head.append(play);if(newWins.some(i=>cards[i]===card)&&autoplayFrame===null)autoplayFrame={card,frame}}
-    section.append(head,frame);if(card.gallery?.length){const wrap=element("div",{className:"gallery-open"});wrap.append(galleryButton(card));section.append(wrap)}if(card.caption)section.append(element("p",{className:"caption",textContent:card.caption}));list.append(section)
-  });
-  if(undated.length){const other=element("div",{className:"undated"});other.append(element("p",{textContent:"Ещё несколько воспоминаний без точной даты."}));const wrap=element("div",{className:"gallery-open"});wrap.append(galleryButton({gallery:undated},"Без даты"));other.append(wrap);list.append(other)}
-  if(autoplayFrame)video(autoplayFrame.card,autoplayFrame.frame,true);
+  const list=$("chronology");list.replaceChildren();
+  [...cards].sort((a,b)=>a.year-b.year).forEach(card=>list.append(inlineGallery(card.gallery?.length?card.gallery:[card],String(card.year))));
+  if(undated.length)list.append(inlineGallery(undated,"Без точной даты"));
   $("finished").scrollIntoView({block:"start",behavior:"smooth"})
 }
 function reset(){pauseAll();cards=shuffle(cards);placed.clear();locked.clear();wrong.clear();active=0;checks=MAX_CHECKS;done=false;$("game").hidden=false;$("finished").hidden=true;message("");render()}

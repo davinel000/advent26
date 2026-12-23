@@ -84,7 +84,7 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
   document.getElementById("riddleBox").hidden=!item.riddle;
   document.getElementById("hint").textContent=item.hint||"";
   document.getElementById("hintBox").hidden=!item.hint;
-  if(item.visual==="december-archive"){location.replace("./december-archive.html?v=20261223-3");return;}
+  if(item.visual==="december-archive"){location.replace("./december-archive.html?v=20261223-4");return;}
   if(item.visual==="schedule"){location.replace("./schedule.html?v=20261213-3");return;}
   if(item.visual==="gallery"){
     document.getElementById("art").remove();
@@ -167,6 +167,48 @@ const TOKENS={"idu2ql88qebs":"01","4c76pcoaw8gr":"02","cfipso4oy3lx":"03","qj8iu
     document.getElementById("art").replaceWith(frame);
   }
   const extras=document.getElementById("media");
+  if(day==="24" && item.ecoQuiz){
+    const q=item.ecoQuiz,questions=q.questions;
+    const style=document.createElement("style");style.textContent=".eco24 .eco-count{font:600 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--secondary);margin-bottom:12px}.eco24 .eco-next{margin-top:14px;background:#40594d;color:white;text-align:center}.eco24 .eco-explanation{margin-top:16px;border-left:3px solid #40594d;padding-left:12px}.eco24 .eco-source{font-size:12px;color:var(--secondary)}.eco24 .eco-riddle{padding:18px 0;border-top:1px solid var(--line)}.eco24 .eco-riddle h3{margin:0 0 10px;font:400 23px/1.2 Georgia,serif}.eco24 .eco-riddle .hint-box{margin-top:10px}.eco24 .eco-finish{margin-top:8px}.eco24 .quiz-feedback:empty{display:none}";
+    document.head.append(style);
+    const section=document.createElement("section");section.className="quiz eco24";extras.append(section);
+    let pos=0,solved=false;
+    const el=(tag,props={})=>Object.assign(document.createElement(tag),props);
+    function finish(){
+      section.replaceChildren();
+      const heading=el("h2",{textContent:"С Рождеством!"});
+      const greeting=el("p",{textContent:"Все вопросы разгаданы. Осталось две последние находки."});
+      section.append(heading,greeting);
+      q.riddles.forEach(r=>{
+        const part=el("article",{className:"eco-riddle"});part.append(el("h3",{textContent:r.title}),el("p",{textContent:r.body}));
+        if(r.hint){const details=el("details",{className:"hint-box"});details.append(el("summary",{textContent:"Подсказка"}),el("p",{className:"hint",textContent:r.hint}));part.append(details)}
+        section.append(part)
+      });
+      section.scrollIntoView({block:"start",behavior:"smooth"})
+    }
+    function render(){
+      solved=false;section.replaceChildren();const question=questions[pos];
+      const count=el("p",{className:"eco-count",textContent:"Вопрос "+(pos+1)+" / "+questions.length});
+      const title=el("h2",{textContent:question.question});
+      const answers=el("div",{className:"quiz-answers"}),feedback=el("p",{className:"quiz-feedback"});
+      feedback.setAttribute("aria-live","polite");section.append(count,title,answers,feedback);
+      question.options.forEach((value,i)=>{
+        const b=el("button",{type:"button",textContent:value});
+        b.onclick=()=>{
+          if(solved)return;
+          if(i!==question.correct){b.disabled=true;feedback.textContent="Не совсем. Попробуй ещё раз!";return}
+          solved=true;for(const opt of answers.querySelectorAll("button"))opt.disabled=true;b.classList.add("correct");feedback.textContent="Верно!";
+          const result=el("div",{className:"eco-explanation"});result.append(el("p",{textContent:question.explanation}));
+          if(question.source){const source=el("a",{className:"eco-source",href:question.source,target:"_blank",rel:"noopener noreferrer",textContent:"Источник: "+question.sourceLabel});result.append(source)}
+          const next=el("button",{type:"button",className:"eco-next",textContent:pos===questions.length-1?"Открыть загадки":"Следующий вопрос"});
+          next.onclick=()=>{pos++;if(pos===questions.length)finish();else{render();section.scrollIntoView({block:"start",behavior:"smooth"})}};
+          section.append(result,next)
+        };
+        answers.append(b)
+      })
+    }
+    render();
+  }
   if(day==="22" && item.discoveryQuiz){
     const q=item.discoveryQuiz, section=document.createElement("section");section.className="quiz";
     const start=document.createElement("button");start.type="button";start.className="quiz-start";start.textContent=q.start;start.setAttribute("aria-expanded","false");section.append(start);
