@@ -186,15 +186,16 @@
     }
   },
   "23": {
-    "ready": false,
+    "ready": true,
     "kind": "digital",
-    "label": "",
-    "title": "Скоро здесь будет сюрприз.",
-    "body": "",
+    "label": "Наши декабри",
+    "title": "Декабри",
+    "body": "Декабрь за декабрём. Вспомни, в каком году сделан каждый кадр.",
     "hint": "",
     "mediaUrl": "",
     "mediaAlt": "",
-    "actionLabel": "Открыть"
+    "actionLabel": "Открыть",
+    "visual": "december-archive"
   },
   "24": {
     "ready": true,

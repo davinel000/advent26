@@ -1,3 +1,327 @@
 {
-  "entries": []
+  "entries": [
+    {
+      "year": 2017,
+      "image": "assets/december-archive/memory-002.webp",
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-001.webp",
+          "date": "2017-12-16"
+        },
+        {
+          "image": "assets/december-archive/memory-002.webp",
+          "date": "2017-12-22"
+        },
+        {
+          "image": "assets/december-archive/memory-003.webp",
+          "date": "2017-12-23"
+        },
+        {
+          "image": "assets/december-archive/memory-004.webp",
+          "date": "2017-12-31"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "image": "assets/december-archive/memory-006.webp",
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-005.webp",
+          "date": "2018-12-17"
+        },
+        {
+          "image": "assets/december-archive/memory-006.webp",
+          "date": "2018-12-22"
+        },
+        {
+          "image": "assets/december-archive/memory-007.webp",
+          "date": "2018-12-29"
+        },
+        {
+          "image": "assets/december-archive/memory-008.webp",
+          "date": "2018-12-31"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "image": "assets/december-archive/memory-010.webp",
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-009.webp",
+          "date": "2019-12-23"
+        },
+        {
+          "image": "assets/december-archive/memory-010.webp",
+          "date": "2019-12-24"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "image": "assets/december-archive/memory-012.webp",
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-011.webp",
+          "date": "2020-12-25"
+        },
+        {
+          "image": "assets/december-archive/memory-012.webp",
+          "date": "2020-12-27"
+        },
+        {
+          "image": "assets/december-archive/memory-013.webp",
+          "date": "2020-12-27"
+        },
+        {
+          "image": "assets/december-archive/memory-014.webp",
+          "date": "2020-12-29"
+        },
+        {
+          "image": "assets/december-archive/memory-015.webp",
+          "date": "2020-12-29"
+        },
+        {
+          "image": "assets/december-archive/memory-016.webp",
+          "date": "2020-12-30"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-017.webp",
+          "date": "2022-12-13"
+        },
+        {
+          "image": "assets/december-archive/memory-018.webp",
+          "date": "2022-12-13"
+        },
+        {
+          "image": "assets/december-archive/memory-019.webp",
+          "date": "2022-12-18"
+        },
+        {
+          "image": "assets/december-archive/memory-020.webp",
+          "date": "2022-12-23"
+        },
+        {
+          "image": "assets/december-archive/memory-021.webp",
+          "date": "2022-12-24"
+        },
+        {
+          "image": "assets/december-archive/memory-022.webp",
+          "date": "2022-12-24"
+        },
+        {
+          "image": "assets/december-archive/memory-023.webp",
+          "date": "2022-12-24"
+        },
+        {
+          "image": "assets/december-archive/memory-024.webp",
+          "date": "2022-12-27"
+        },
+        {
+          "image": "assets/december-archive/memory-025.webp",
+          "date": "2022-12-27"
+        }
+      ],
+      "image": "assets/december-archive/memory-020.webp"
+    },
+    {
+      "year": 2023,
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-026.webp",
+          "date": "2023-12-15",
+          "video": "assets/december-archive/memory-026.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-028.webp",
+          "date": "2023-12-24",
+          "video": "assets/december-archive/memory-028.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-030.webp",
+          "date": "2023-12-29",
+          "video": "assets/december-archive/memory-030.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-032.webp",
+          "date": "2023-12-31",
+          "video": "assets/december-archive/memory-032.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-034.webp",
+          "date": "2023-12-15"
+        },
+        {
+          "image": "assets/december-archive/memory-035.webp",
+          "date": "2023-12-16"
+        },
+        {
+          "image": "assets/december-archive/memory-036.webp",
+          "date": "2023-12-19"
+        },
+        {
+          "image": "assets/december-archive/memory-037.webp",
+          "date": "2023-12-24"
+        },
+        {
+          "image": "assets/december-archive/memory-038.webp",
+          "date": "2023-12-26"
+        },
+        {
+          "image": "assets/december-archive/memory-039.webp",
+          "date": "2023-12-28"
+        },
+        {
+          "image": "assets/december-archive/memory-040.webp",
+          "date": "2023-12-29"
+        },
+        {
+          "image": "assets/december-archive/memory-041.webp",
+          "date": "2023-12-30"
+        },
+        {
+          "image": "assets/december-archive/memory-042.webp",
+          "date": "2023-12-30"
+        },
+        {
+          "image": "assets/december-archive/memory-043.webp",
+          "date": "2023-12-30"
+        },
+        {
+          "image": "assets/december-archive/memory-044.webp",
+          "date": "2023-12-31"
+        }
+      ],
+      "image": "assets/december-archive/memory-030.webp",
+      "video": "assets/december-archive/memory-030.mp4"
+    },
+    {
+      "year": 2024,
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-045.webp",
+          "date": "2024-12-14",
+          "video": "assets/december-archive/memory-045.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-047.webp",
+          "date": "2024-12-22",
+          "video": "assets/december-archive/memory-047.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-049.webp",
+          "date": "2024-12-01"
+        },
+        {
+          "image": "assets/december-archive/memory-050.webp",
+          "date": "2024-12-13"
+        },
+        {
+          "image": "assets/december-archive/memory-051.webp",
+          "date": "2024-12-15"
+        },
+        {
+          "image": "assets/december-archive/memory-052.webp",
+          "date": "2024-12-15"
+        },
+        {
+          "image": "assets/december-archive/memory-053.webp",
+          "date": "2024-12-19"
+        },
+        {
+          "image": "assets/december-archive/memory-054.webp",
+          "date": "2024-12-23"
+        }
+      ],
+      "image": "assets/december-archive/memory-047.webp",
+      "video": "assets/december-archive/memory-047.mp4"
+    },
+    {
+      "year": 2025,
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-055.webp",
+          "date": "2025-12-28",
+          "video": "assets/december-archive/memory-055.mp4"
+        },
+        {
+          "image": "assets/december-archive/memory-057.webp",
+          "date": "2025-12-13"
+        },
+        {
+          "image": "assets/december-archive/memory-058.webp",
+          "date": "2025-12-16"
+        },
+        {
+          "image": "assets/december-archive/memory-059.webp",
+          "date": "2025-12-21"
+        },
+        {
+          "image": "assets/december-archive/memory-060.webp",
+          "date": "2025-12-24"
+        },
+        {
+          "image": "assets/december-archive/memory-061.webp",
+          "date": "2025-12-25"
+        },
+        {
+          "image": "assets/december-archive/memory-062.webp",
+          "date": "2025-12-25"
+        },
+        {
+          "image": "assets/december-archive/memory-063.webp",
+          "date": "2025-12-25"
+        },
+        {
+          "image": "assets/december-archive/memory-064.webp",
+          "date": "2025-12-29"
+        },
+        {
+          "image": "assets/december-archive/memory-065.webp",
+          "date": "2025-12-30"
+        },
+        {
+          "image": "assets/december-archive/memory-066.webp",
+          "date": "2025-12-30"
+        },
+        {
+          "image": "assets/december-archive/memory-067.webp",
+          "date": "2025-12-31"
+        },
+        {
+          "image": "assets/december-archive/memory-068.webp",
+          "date": "2025-12-31"
+        }
+      ],
+      "image": "assets/december-archive/memory-061.webp"
+    },
+    {
+      "year": 2026,
+      "gallery": [
+        {
+          "image": "assets/december-archive/memory-069.webp",
+          "date": "2026-12-10"
+        },
+        {
+          "image": "assets/december-archive/memory-070.webp",
+          "date": "2026-12-12"
+        }
+      ],
+      "image": "assets/december-archive/memory-070.webp"
+    }
+  ],
+  "undated": [
+    {
+      "image": "assets/december-archive/memory-071.webp"
+    },
+    {
+      "image": "assets/december-archive/memory-072.webp"
+    }
+  ]
 }
