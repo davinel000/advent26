@@ -21,6 +21,8 @@ h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-si
 @media(prefers-reduced-motion:no-preference){.frame,.year,.primary{transition:background .15s,outline-color .15s}}
 
 .gallery-open{margin:8px 0 0}.gallery-open button{width:100%;min-height:40px;border:1px solid var(--green);border-radius:4px;background:transparent;color:var(--green);font:600 14px/1.3 Arial,sans-serif}.memory-head{flex-wrap:wrap}.memory-head .play{flex-shrink:0}.memory .gallery-open{margin-top:9px}.lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(12px,4vw,25px);border:0;background:#171d1a;color:#f4f1e8}.lightbox[open]{display:flex;flex-direction:column;justify-content:center;gap:12px}.lightbox-head,.lightbox-nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.lightbox-head h2{margin:0;font:400 27px/1.1 Georgia,serif}.lightbox button{min-width:44px;min-height:44px;border:1px solid #838b81;color:inherit;background:transparent;border-radius:4px;font-size:17px}.lightbox .media-box{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}.lightbox .media-box>img,.lightbox .media-box>video{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center center;touch-action:pan-y}.lightbox-nav p{font-size:13px;text-align:center}.lightbox .film-note{font-size:12px;color:#c5cec3;text-align:center}.undated{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+
+.final-hunt{margin:18px 0 25px;padding:17px 15px;border:1px solid var(--line);border-radius:4px;background:#e8e9de}.final-hunt h3{margin:0 0 12px;font:400 25px/1.1 Georgia,serif;color:var(--green)}.hunt-riddle{padding:10px 0}.hunt-riddle+.hunt-riddle{border-top:1px solid #cdd1c5}.hunt-riddle h4{font-weight:600;font-size:15px;margin:0 0 6px}.hunt-riddle p{font-size:15px;line-height:1.55;margin-bottom:8px}.hunt-riddle details{margin-top:5px}.hunt-riddle summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;color:var(--green);list-style:none}.hunt-riddle summary::-webkit-details-marker{display:none}.hunt-riddle summary::after{content:"+";font-size:22px;font-weight:400}.hunt-riddle details[open] summary::after{content:"−"}.hunt-riddle details p{color:var(--muted);margin:0 0 6px}
 </style>
 </head>
 <body><main>
@@ -41,6 +43,19 @@ h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.03em}h1{font-si
 </section>
 <section id="finished" class="finished" hidden>
   <h2>Наши декабри</h2><p id="finalText">Вот как они сложились в нашу историю.</p>
+  <section class="final-hunt" id="finalHunt" hidden aria-labelledby="finalHuntTitle">
+    <h3 id="finalHuntTitle">Ещё две сладкие находки</h3>
+    <article class="hunt-riddle">
+      <h4>Крошечный батон</h4>
+      <p>В этом доме появился маленький батон, которого не пекли. Он забрался повыше, туда, где обычно отдыхает мастерица, умеющая соединять кусочки ткани.</p>
+      <details><summary>Подсказка</summary><p>На тёплом месте. Ищи жёлтый пакет в кармане её защитного чехла.</p></details>
+    </article>
+    <article class="hunt-riddle">
+      <h4>Необычная ёлочная игрушка</h4>
+      <p>Одна из наших вечнозелёных обитательниц решила тоже нарядиться к Рождеству. На ней повисла маленькая игрушка, которая в другой жизни могла бы укрыть кого-нибудь от дождя.</p>
+      <details><summary>Подсказка</summary><p>Там, где цветная гирлянда касается зелёных листьев высоко над одеждой.</p></details>
+    </article>
+  </section>
   <div id="chronology" class="chronology"></div>
   <button type="button" id="again" class="secondary" style="margin-top:20px">Сыграть ещё раз</button>
 </section>
@@ -159,6 +174,7 @@ function finish(newWins){
   done=true;pauseAll();$("game").hidden=true;$("finished").hidden=false;
   $("finished").querySelector("h2").textContent=cards.length===10?"Десять декабрей":"Наши декабри";
   $("finalText").textContent="Всё на своих местах. Теперь можно пересмотреть наши декабри по порядку.";
+  $("finalHunt").hidden=demoMode;
   const list=$("chronology");list.replaceChildren();let autoplayFrame=null;
   [...cards].sort((a,b)=>a.year-b.year).forEach(card=>{
     const section=element("article",{className:"memory"}),head=element("div",{className:"memory-head"}),title=element("h3",{textContent:String(card.year)}),frame=element("div",{className:"preview"});
